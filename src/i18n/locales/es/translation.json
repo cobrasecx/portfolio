@@ -45,5 +45,12 @@
       "error": "Hubo un error :(",
       "unknown": "No pudimos confirmar el envío. Revisá tu correo antes de reintentar 📬"
     }
+  },
+  "certifications": {
+    "title": "Certificaciones",
+    "categories": {
+      "cybersecurity": "Ciberseguridad",
+      "webDev": "Desarrollo Web"
+    }
   }
 }

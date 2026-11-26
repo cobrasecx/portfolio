@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next'
+
 // 📦 DATOS: separados de la vista.
 // Para sumar un logro nuevo solo tocás este array, sin tocar el JSX.
 const CERTIFICATIONS = [
   {
-    category: 'Cybersecurity',
+    id: 'cybersecurity',
     items: [
       {
         title: 'Linux Fundamentals',
@@ -23,7 +25,7 @@ const CERTIFICATIONS = [
     ],
   },
   {
-    category: 'Web development',
+    id: 'webDev',
     items: [
       {
         title: 'Frontend Development Libraries',
@@ -35,15 +37,17 @@ const CERTIFICATIONS = [
 
 // 🖼️ VISTA: recorre los datos y dibuja una sección por categoría.
 export const Certifications = () => {
+  const { t } = useTranslation()
+
   return (
     <div className="text-center container">
-      <h1>Certifications</h1>
+      <h1>{t('certifications.title')}</h1>
       <div className="bg-dark d-inline-block p-2 rounded border border-3 border-success">
         {/* 🔁 Primer .map(): una <section> por categoría.
             `key` ayuda a React a identificar cada elemento de la lista. */}
-        {CERTIFICATIONS.map(({ category, items }) => (
-          <section key={category}>
-            <h3>{category}</h3>
+        {CERTIFICATIONS.map(({ id, items }) => (
+          <section key={id}>
+            <h3>{t(`certifications.categories.${id}`)}</h3>
             <ul className="list-unstyled">
               {/* 🔁 Segundo .map() (anidado): un <li> por logro. */}
               {items.map(({ title, url }) => (

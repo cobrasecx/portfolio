@@ -45,5 +45,12 @@
       "error": "There was an error :(",
       "unknown": "We couldn't confirm the submission. Check your email before retrying 📬"
     }
+  },
+  "certifications": {
+    "title": "Certifications",
+    "categories": {
+      "cybersecurity": "Cybersecurity",
+      "webDev": "Web development"
+    }
   }
 }
