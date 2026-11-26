@@ -52,5 +52,14 @@
       "cybersecurity": "Ciberseguridad",
       "webDev": "Desarrollo Web"
     }
+  },
+  "news": {
+    "title": "Novedades 📰",
+    "view": "Ver",
+    "tags": {
+      "achievement": "Logro",
+      "project": "Proyecto",
+      "idea": "Idea"
+    }
   }
 }

@@ -52,5 +52,14 @@
       "cybersecurity": "Cybersecurity",
       "webDev": "Web development"
     }
+  },
+  "news": {
+    "title": "News 📰",
+    "view": "View",
+    "tags": {
+      "achievement": "Achievement",
+      "project": "Project",
+      "idea": "Idea"
+    }
   }
 }
