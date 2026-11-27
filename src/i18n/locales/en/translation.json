@@ -79,5 +79,17 @@
     "medium": "Medium",
     "hard": "Hard"
   }
+},
+"donations": {
+  "title": "Support my work 💜",
+  "intro": "If you enjoy my projects or my content, any contribution helps me keep learning, building and sharing. Thank you so much! 🙏",
+  "donate": "Donate",
+  "modalLabel": "Donation addresses",
+  "close": "Close",
+  "chooseNetwork": "Choose a network 🪙",
+  "doubleCheck": "⚠️ Double-check the network before sending.",
+  "sendOnly": "⚠️ Send only {{coin}} through the {{network}} network",
+  "copy": "Copy",
+  "copied": "Copied!"
 }
 }
