@@ -1,30 +1,32 @@
 // WriteUps.jsx — tabla de writeups (enlaces a GitHub) ✍️
+import { useTranslation } from 'react-i18next'
 import '../../styles/WriteUps.css'
 
 // 📝 TUS WRITEUPS: una línea de datos por máquina. Para agregar una, copiá un bloque.
 // 📅 date: formato AAAA-MM-DD (así el orden automático funciona)
-// 🎮 platform: HackTheBox, TryHackMe, DockerLabs...
-// 🔗 link: la URL del writeup en tu GitHub
+// 🎮 platform / machine / link: contenido real, no se traducen
+// 🆔 difficulty: ahora es un id fijo ('easy' | 'medium' | 'hard'), ya no texto suelto,
+//    así se traduce con t() igual que hicimos con los tags en News
 const WRITEUPS = [
   {
     date: '2026-11-05',
     platform: 'HackTheBox',
     machine: 'Example-HTB-Machine',
-    difficulty: 'Easy',
+    difficulty: 'easy',
     link: 'https://github.com/cobrasecx',
   },
   {
     date: '2026-10-28',
     platform: 'TryHackMe',
     machine: 'Example-THM-Room',
-    difficulty: 'Medium',
+    difficulty: 'medium',
     link: 'https://github.com/cobrasecx',
   },
   {
     date: '2026-10-15',
     platform: 'DockerLabs',
     machine: 'Example-DockerLabs-Machine',
-    difficulty: 'Fácil',
+    difficulty: 'easy',
     link: 'https://github.com/cobrasecx',
   },
 ]
@@ -34,50 +36,59 @@ const sortedWriteUps = [...WRITEUPS].sort((a, b) =>
   b.date.localeCompare(a.date),
 )
 
-export const WriteUps = () => (
-  <section className="writeups container py-3">
-    <h2 className="writeups__title text-center">Write-ups ✍️</h2>
-    <p className="writeups__intro text-center">
-      Walkthroughs of machines and rooms I have solved. Each one opens on my
-      GitHub.
-    </p>
+// 🔄 Pasó de cuerpo implícito a explícito (con return) para poder usar el hook antes del JSX,
+//    mismo cambio que ya hicimos en Home y News
+export const WriteUps = () => {
+  const { t } = useTranslation()
 
-    <table className="writeups__table">
-      {/* 👁️ visually-hidden (Bootstrap): lo leen los lectores de pantalla, no se ve */}
-      <caption className="visually-hidden">List of published write-ups</caption>
-      <thead>
-        <tr>
-          <th scope="col">Date</th>
-          <th scope="col">Platform</th>
-          <th scope="col">Machine</th>
-          <th scope="col">Difficulty</th>
-          <th scope="col">Write-up</th>
-        </tr>
-      </thead>
-      <tbody>
-        {sortedWriteUps.map(({ date, platform, machine, difficulty, link }) => (
-          <tr key={`${platform}-${machine}`}>
-            {/* 🏷️ data-label: el CSS lo usa en pantallas chicas como título de cada dato */}
-            <td data-label="Date">{date}</td>
-            <td data-label="Platform">{platform}</td>
-            <td data-label="Machine" className="writeups__machine">
-              {machine}
-            </td>
-            <td data-label="Difficulty">{difficulty}</td>
-            <td data-label="Write-up">
-              <a
-                href={link}
-                className="writeups__link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="bi bi-github me-2" aria-hidden="true"></i>
-                Read
-              </a>
-            </td>
+  return (
+    <section className="writeups container py-3">
+      <h2 className="writeups__title text-center">{t('writeups.title')}</h2>
+      <p className="writeups__intro text-center">{t('writeups.intro')}</p>
+
+      <table className="writeups__table">
+        {/* 👁️ visually-hidden (Bootstrap): lo leen los lectores de pantalla, no se ve */}
+        <caption className="visually-hidden">{t('writeups.tableCaption')}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t('writeups.columns.date')}</th>
+            <th scope="col">{t('writeups.columns.platform')}</th>
+            <th scope="col">{t('writeups.columns.machine')}</th>
+            <th scope="col">{t('writeups.columns.difficulty')}</th>
+            <th scope="col">{t('writeups.columns.writeup')}</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
-  </section>
-)
+        </thead>
+        <tbody>
+          {sortedWriteUps.map(({ date, platform, machine, difficulty, link }) => (
+            <tr key={`${platform}-${machine}`}>
+              {/* 🏷️ data-label: el CSS lo usa en pantallas chicas como título de cada dato;
+                  ahora queda traducido también, de regalo 🎁 */}
+              <td data-label={t('writeups.columns.date')}>{date}</td>
+              <td data-label={t('writeups.columns.platform')}>{platform}</td>
+              <td
+                data-label={t('writeups.columns.machine')}
+                className="writeups__machine"
+              >
+                {machine}
+              </td>
+              <td data-label={t('writeups.columns.difficulty')}>
+                {t(`writeups.difficulties.${difficulty}`)}
+              </td>
+              <td data-label={t('writeups.columns.writeup')}>
+                <a
+                  href={link}
+                  className="writeups__link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i className="bi bi-github me-2" aria-hidden="true"></i>
+                  {t('writeups.read')}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}

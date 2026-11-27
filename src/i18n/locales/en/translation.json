@@ -61,5 +61,23 @@
       "project": "Project",
       "idea": "Idea"
     }
+  },
+  "writeups": {
+  "title": "Write-ups ✍️",
+  "intro": "Walkthroughs of machines and rooms I have solved. Each one opens on my GitHub.",
+  "tableCaption": "List of published write-ups",
+  "columns": {
+    "date": "Date",
+    "platform": "Platform",
+    "machine": "Machine",
+    "difficulty": "Difficulty",
+    "writeup": "Write-up"
+  },
+  "read": "Read",
+  "difficulties": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
   }
+}
 }

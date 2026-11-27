@@ -61,5 +61,23 @@
       "project": "Proyecto",
       "idea": "Idea"
     }
+  },
+  "writeups": {
+  "title": "Write-ups ✍️",
+  "intro": "Resoluciones de máquinas y salas que fui resolviendo. Cada una abre en mi GitHub.",
+  "tableCaption": "Lista de write-ups publicados",
+  "columns": {
+    "date": "Fecha",
+    "platform": "Plataforma",
+    "machine": "Máquina",
+    "difficulty": "Dificultad",
+    "writeup": "Write-up"
+  },
+  "read": "Leer",
+  "difficulties": {
+    "easy": "Fácil",
+    "medium": "Medio",
+    "hard": "Difícil"
   }
+}
 }
