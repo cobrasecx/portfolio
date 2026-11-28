@@ -7,8 +7,8 @@ import { Modal } from '../../components/pure/Modal'
 // 🔑 TUS DIRECCIONES: una sola vez cada una, copiadas directo desde tu billetera.
 // Una dirección por "familia" de red (las EVM comparten la misma 0x).
 const ADDRESSES = {
-  tron: 'PEGÁ_ACÁ_TU_DIRECCIÓN_TRON', // empieza con T
-  evm: 'PEGÁ_ACÁ_TU_DIRECCIÓN_EVM', // empieza con 0x (Ethereum, Base, Polygon, BSC...)
+  tron: 'TDQ8vm2e8roecvMwQRnhjdtD2pcrLVR9Hu', // empieza con T
+  evm: '0xA4efeFE1527f9fa1EE1BBb9e5E877Bd2BeFb8104', // empieza con 0x (Ethereum, Base, Polygon, BSC...)
 }
 
 // 🪙 UNA LÍNEA POR CADA COMBINACIÓN MONEDA + RED.
@@ -23,7 +23,7 @@ const WALLETS = [
   {
     emoji: '🔵',
     coin: 'USD Coin (USDC)',
-    network: 'Base',
+    network: 'Polygon',
     address: ADDRESSES.evm,
   },
   {
