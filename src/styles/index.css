@@ -94,3 +94,58 @@ a {
   font-style: italic;
   font-weight: bold;
 }
+
+/* 🎬 Transición suave al cambiar entre modo claro y oscuro */
+.card,
+.navbar,
+.btn,
+.modal-content,
+input,
+textarea {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* ✨ Hover más marcado en los links del navbar */
+.navbar-nav .nav-link {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.15s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  transform: translateY(-2px);
+}
+
+/* ✨ Hover sutil en botones (Donations, Contact, etc.) */
+.btn {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 🚀 Íconos sociales: se agrandan y vienen al frente al pasar el mouse */
+.nav-link.fs-1 {
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+  display: inline-block; /* necesario para que transform funcione bien sobre un <a> */
+}
+
+.nav-link.fs-1:hover {
+  transform: scale(1.2);
+  z-index: 2;
+  position: relative; /* para que z-index tenga efecto */
+}
