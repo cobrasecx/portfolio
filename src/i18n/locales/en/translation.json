@@ -63,33 +63,33 @@
     }
   },
   "writeups": {
-  "title": "Write-ups ✍️",
-  "intro": "Walkthroughs of machines and rooms I have solved. Each one opens on my GitHub.",
-  "tableCaption": "List of published write-ups",
-  "columns": {
-    "date": "Date",
-    "platform": "Platform",
-    "machine": "Machine",
-    "difficulty": "Difficulty",
-    "writeup": "Write-up"
+    "title": "Write-ups ✍️",
+    "intro": "Walkthroughs of machines and rooms I have solved. Each one opens on my GitHub.",
+    "tableCaption": "List of published write-ups",
+    "columns": {
+      "date": "Date",
+      "platform": "Platform",
+      "machine": "Machine",
+      "difficulty": "Difficulty",
+      "writeup": "Write-up"
+    },
+    "read": "Read",
+    "difficulties": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    }
   },
-  "read": "Read",
-  "difficulties": {
-    "easy": "Easy",
-    "medium": "Medium",
-    "hard": "Hard"
+  "donations": {
+    "title": "Support my work 💜",
+    "intro": "If you enjoy my projects or my content, any contribution helps me keep learning, building and sharing. Thank you so much! 🙏",
+    "donate": "Donate",
+    "modalLabel": "Donation addresses",
+    "close": "Close",
+    "chooseNetwork": "Choose a network 🪙",
+    "doubleCheck": "⚠️ Double-check the network before sending.",
+    "sendOnly": "⚠️ Send only {{coin}} through the {{network}} network",
+    "copy": "Copy",
+    "copied": "Copied!"
   }
-},
-"donations": {
-  "title": "Support my work 💜",
-  "intro": "If you enjoy my projects or my content, any contribution helps me keep learning, building and sharing. Thank you so much! 🙏",
-  "donate": "Donate",
-  "modalLabel": "Donation addresses",
-  "close": "Close",
-  "chooseNetwork": "Choose a network 🪙",
-  "doubleCheck": "⚠️ Double-check the network before sending.",
-  "sendOnly": "⚠️ Send only {{coin}} through the {{network}} network",
-  "copy": "Copy",
-  "copied": "Copied!"
-}
 }

@@ -63,33 +63,33 @@
     }
   },
   "writeups": {
-  "title": "Write-ups ✍️",
-  "intro": "Resoluciones de máquinas y salas que fui resolviendo. Cada una abre en mi GitHub.",
-  "tableCaption": "Lista de write-ups publicados",
-  "columns": {
-    "date": "Fecha",
-    "platform": "Plataforma",
-    "machine": "Máquina",
-    "difficulty": "Dificultad",
-    "writeup": "Write-up"
+    "title": "Write-ups ✍️",
+    "intro": "Resoluciones de máquinas y salas que fui resolviendo. Cada una abre en mi GitHub.",
+    "tableCaption": "Lista de write-ups publicados",
+    "columns": {
+      "date": "Fecha",
+      "platform": "Plataforma",
+      "machine": "Máquina",
+      "difficulty": "Dificultad",
+      "writeup": "Write-up"
+    },
+    "read": "Leer",
+    "difficulties": {
+      "easy": "Fácil",
+      "medium": "Medio",
+      "hard": "Difícil"
+    }
   },
-  "read": "Leer",
-  "difficulties": {
-    "easy": "Fácil",
-    "medium": "Medio",
-    "hard": "Difícil"
+  "donations": {
+    "title": "Apoyá mi trabajo 💜",
+    "intro": "Si disfrutás mis proyectos o mi contenido, cualquier aporte me ayuda a seguir aprendiendo, construyendo y compartiendo. ¡Muchas gracias! 🙏",
+    "donate": "Donar",
+    "modalLabel": "Direcciones de donación",
+    "close": "Cerrar",
+    "chooseNetwork": "Elegí una red 🪙",
+    "doubleCheck": "⚠️ Verificá bien la red antes de enviar.",
+    "sendOnly": "⚠️ Enviá solo {{coin}} a través de la red {{network}}",
+    "copy": "Copiar",
+    "copied": "¡Copiado!"
   }
-},
-"donations": {
-  "title": "Apoyá mi trabajo 💜",
-  "intro": "Si disfrutás mis proyectos o mi contenido, cualquier aporte me ayuda a seguir aprendiendo, construyendo y compartiendo. ¡Muchas gracias! 🙏",
-  "donate": "Donar",
-  "modalLabel": "Direcciones de donación",
-  "close": "Cerrar",
-  "chooseNetwork": "Elegí una red 🪙",
-  "doubleCheck": "⚠️ Verificá bien la red antes de enviar.",
-  "sendOnly": "⚠️ Enviá solo {{coin}} a través de la red {{network}}",
-  "copy": "Copiar",
-  "copied": "¡Copiado!"
-}
 }

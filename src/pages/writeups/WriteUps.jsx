@@ -48,7 +48,9 @@ export const WriteUps = () => {
 
       <table className="writeups__table">
         {/* 👁️ visually-hidden (Bootstrap): lo leen los lectores de pantalla, no se ve */}
-        <caption className="visually-hidden">{t('writeups.tableCaption')}</caption>
+        <caption className="visually-hidden">
+          {t('writeups.tableCaption')}
+        </caption>
         <thead>
           <tr>
             <th scope="col">{t('writeups.columns.date')}</th>
@@ -59,34 +61,36 @@ export const WriteUps = () => {
           </tr>
         </thead>
         <tbody>
-          {sortedWriteUps.map(({ date, platform, machine, difficulty, link }) => (
-            <tr key={`${platform}-${machine}`}>
-              {/* 🏷️ data-label: el CSS lo usa en pantallas chicas como título de cada dato;
+          {sortedWriteUps.map(
+            ({ date, platform, machine, difficulty, link }) => (
+              <tr key={`${platform}-${machine}`}>
+                {/* 🏷️ data-label: el CSS lo usa en pantallas chicas como título de cada dato;
                   ahora queda traducido también, de regalo 🎁 */}
-              <td data-label={t('writeups.columns.date')}>{date}</td>
-              <td data-label={t('writeups.columns.platform')}>{platform}</td>
-              <td
-                data-label={t('writeups.columns.machine')}
-                className="writeups__machine"
-              >
-                {machine}
-              </td>
-              <td data-label={t('writeups.columns.difficulty')}>
-                {t(`writeups.difficulties.${difficulty}`)}
-              </td>
-              <td data-label={t('writeups.columns.writeup')}>
-                <a
-                  href={link}
-                  className="writeups__link"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <td data-label={t('writeups.columns.date')}>{date}</td>
+                <td data-label={t('writeups.columns.platform')}>{platform}</td>
+                <td
+                  data-label={t('writeups.columns.machine')}
+                  className="writeups__machine"
                 >
-                  <i className="bi bi-github me-2" aria-hidden="true"></i>
-                  {t('writeups.read')}
-                </a>
-              </td>
-            </tr>
-          ))}
+                  {machine}
+                </td>
+                <td data-label={t('writeups.columns.difficulty')}>
+                  {t(`writeups.difficulties.${difficulty}`)}
+                </td>
+                <td data-label={t('writeups.columns.writeup')}>
+                  <a
+                    href={link}
+                    className="writeups__link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i className="bi bi-github me-2" aria-hidden="true"></i>
+                    {t('writeups.read')}
+                  </a>
+                </td>
+              </tr>
+            ),
+          )}
         </tbody>
       </table>
     </section>
