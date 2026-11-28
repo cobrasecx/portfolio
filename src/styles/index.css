@@ -149,3 +149,17 @@ textarea {
   z-index: 2;
   position: relative; /* para que z-index tenga efecto */
 }
+
+/* 🎬 Fade-in al entrar a cada página */
+.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
