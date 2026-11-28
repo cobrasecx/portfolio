@@ -22,6 +22,8 @@ body {
   --site-stroke: black;
   /* contorno de los títulos */
   --site-ability: #00cc99;
+  /* 📏 Espaciado estándar entre secciones de página */
+  --section-spacing: 3rem;
 }
 
 /* 🌑 Navbar y menú en modo oscuro (tienen fondo oscuro) */
@@ -162,4 +164,9 @@ textarea {
   to {
     opacity: 1;
   }
+}
+
+.section-spacing {
+  padding-top: var(--section-spacing);
+  padding-bottom: var(--section-spacing);
 }

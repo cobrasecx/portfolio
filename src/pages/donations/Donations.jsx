@@ -88,7 +88,7 @@ export const Donations = () => {
   const close = () => setIsOpen(false)
 
   return (
-    <section className="donations text-center p-3">
+    <section className="donations text-center section-spacing">
       <h2>{t('donations.title')}</h2>
       <p>{t('donations.intro')}</p>
 

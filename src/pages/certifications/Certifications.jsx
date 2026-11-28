@@ -40,7 +40,7 @@ export const Certifications = () => {
   const { t } = useTranslation()
 
   return (
-    <div className="text-center container">
+    <div className="text-center container section-spacing">
       <h1>{t('certifications.title')}</h1>
       <div className="bg-dark d-inline-block p-2 rounded border border-3 border-success">
         {/* 🔁 Primer .map(): una <section> por categoría.

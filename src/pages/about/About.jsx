@@ -54,7 +54,7 @@ export const About = () => {
 
   return (
     <section className="about">
-      <div className="about__card text-center p-3">
+      <div className="about__card text-center section-spacing">
         <h2>{t('about.title')}</h2>
 
         <p>{t('about.paragraph1')}</p>

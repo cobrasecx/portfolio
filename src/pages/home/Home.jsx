@@ -26,7 +26,7 @@ export const Home = () => {
       </header>
 
       {/* 🖼️ Placeholder de la sección de proyectos: acá va el carrousel cuando lo armes */}
-      <section id="proyectos" className="home__projects text-center">
+      <section id="proyectos" className="home__projects section-spacing text-center">
         <h2>{t('home.cta.projects')}</h2>
         <p>{t('home.projectsPlaceholder')}</p>
       </section>
