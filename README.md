@@ -1,8 +1,11 @@
 # 🐍 Alberto Ayza | Portfolio
 
-Personal portfolio of a cybersecurity student and junior ethical hacking researcher, with a background in full-stack web development.
+Personal portfolio of:
 
-🔗 **Live site:** https://cobrasecx.github.io/portfolio/
+- 🛡️ Cybersecurity student
+- 🕵️ Junior ethical hacking researcher (bug bounties, labs, CTFs, VDPs)
+- 💻 Former full-stack web developer, now reviewing web dev to level up this portfolio
+- 🔗 **Live site:** https://cobrasecx.github.io/portfolio/
 
 ## ✨ Sections
 
