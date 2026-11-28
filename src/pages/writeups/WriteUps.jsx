@@ -9,25 +9,25 @@ import '../../styles/WriteUps.css'
 //    así se traduce con t() igual que hicimos con los tags en News
 const WRITEUPS = [
   {
-    date: '2026-11-05',
-    platform: 'HackTheBox',
-    machine: 'Example-HTB-Machine',
-    difficulty: 'easy',
-    link: 'https://github.com/cobrasecx',
-  },
-  {
-    date: '2026-10-28',
-    platform: 'TryHackMe',
-    machine: 'Example-THM-Room',
-    difficulty: 'medium',
-    link: 'https://github.com/cobrasecx',
-  },
-  {
-    date: '2026-10-15',
+    date: '2026-11-1',
     platform: 'DockerLabs',
-    machine: 'Example-DockerLabs-Machine',
+    machine: 'Elevator',
     difficulty: 'easy',
-    link: 'https://github.com/cobrasecx',
+    link: 'https://github.com/cobrasecx/docker-labs-writeups/blob/main/elevator.md',
+  },
+  {
+    date: '2025-12-14',
+    platform: 'TryHackMe',
+    machine: 'Brute It',
+    difficulty: 'easy',
+    link: 'https://github.com/cobrasecx/tryhackme-writeups/blob/main/brute-it.md',
+  },
+  {
+    date: '2025-11-13',
+    platform: 'DockerLabs',
+    machine: 'Candy',
+    difficulty: 'easy',
+    link: 'https://github.com/cobrasecx/docker-labs-writeups/blob/main/candy.md',
   },
 ]
 
