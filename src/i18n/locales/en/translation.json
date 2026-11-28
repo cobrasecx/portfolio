@@ -91,5 +91,8 @@
     "sendOnly": "⚠️ Send only {{coin}} through the {{network}} network",
     "copy": "Copy",
     "copied": "Copied!"
-  }
+  },
+    "footer": {
+    "rights": "All rights reserved."
+  }  
 }

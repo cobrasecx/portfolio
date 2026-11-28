@@ -91,5 +91,8 @@
     "sendOnly": "⚠️ Enviá solo {{coin}} a través de la red {{network}}",
     "copy": "Copiar",
     "copied": "¡Copiado!"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
   }
 }
