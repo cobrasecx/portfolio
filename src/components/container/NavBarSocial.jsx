@@ -23,6 +23,21 @@ const SOCIALS = [
     href: 'https://opensea.io/es/emprendertotal',
     icon: 'bi-wallet2', // 👛 genérico: Bootstrap Icons no trae el logo de OpenSea
   },
+  {
+    name: 'freeCodeCamp',
+    href: 'https://www.freecodecamp.org/betoayza',
+    icon: 'bi-code-square', // 💻 genérico: Bootstrap Icons no trae el logo de freeCodeCamp
+  },
+  {
+    name: 'TryHackMe',
+    href: 'https://tryhackme.com/p/cobrasec',
+    icon: 'bi-flag-fill', // 🚩 genérico: Bootstrap Icons no trae el logo de THM
+  },
+  {
+    name: 'HackTheBox',
+    href: 'https://profile.hackthebox.com/profile/019c8bcc-8689-72b8-9bc0-96f94f625b4d',
+    icon: 'bi-hexagon-fill', // 🔷 genérico, pero hexágono = guiño al isotipo real de HTB
+  },
 ]
 
 export const NavBarSocial = () => (
