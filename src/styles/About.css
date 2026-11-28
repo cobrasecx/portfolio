@@ -23,10 +23,11 @@
 
 /* Foto de perfil: tamaño fijo y circular */
 .about__photo {
+   display: block; /* 🎯 para que el margin: auto la centre de verdad */
+  margin: 2rem auto 0; /* arriba 2rem (más abajo), auto a los lados (centrada), 0 abajo */
   width: 250px;
   height: 250px;
   object-fit: cover;
-  /* 🎯 recorta para llenar el círculo sin deformar la foto */
   object-position: top;
-  /* 🙂 prioriza la parte de arriba, donde está la cara */
+  border: 4px solid #fff; /* 🤍 borde blanco grueso */
 }
