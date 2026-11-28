@@ -1,5 +1,5 @@
 .modal {
-  position: fixed;
+   position: fixed;
   z-index: 999;
   top: 0;
   left: 0;
@@ -8,8 +8,8 @@
   background-color: rgba(0, 0, 0, 0.75);
   display: none;
   justify-content: center;
-  align-items: center;
-  padding: 1rem;
+  align-items: flex-start; /* 👈 cambiado: antes era "center" */
+  padding: 2rem 1rem; /* 👈 antes era "1rem": más aire arriba para que no quede pegado al navbar */
   overflow-y: auto;
 }
 
