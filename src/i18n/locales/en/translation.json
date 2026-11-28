@@ -11,7 +11,12 @@
   },
   "home": {
     "title": "Hi! I'm Alberto Ayza (CobraSec)",
-    "subtitle": "Web Developer, Pentester & content creator located in Argentina"
+    "subtitle": "Web Developer, Pentester & content creator located in Argentina",
+    "cta": {
+    "projects": "Projects",
+    "contact": "Contact me"
+  },
+  "projectsPlaceholder": "Coming soon: a carousel with my projects 🚀"
   },
   "about": {
     "title": "About:",
