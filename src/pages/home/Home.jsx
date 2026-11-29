@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom' // 👈 Link: navega entre rutas sin recargar la página
 import { useTranslation } from 'react-i18next'
 import '../../styles/Home.css' // 🎨 los estilos salen del JSX y viven en su propio archivo
+import { ProjectsCarousel } from '../../components/container/ProjectsCarousel'
 
 export const Home = () => {
   const { t } = useTranslation()
@@ -31,7 +32,7 @@ export const Home = () => {
         className="home__projects section-spacing text-center"
       >
         <h2>{t('home.cta.projects')}</h2>
-        <p>{t('home.projectsPlaceholder')}</p>
+        <ProjectsCarousel />
       </section>
     </main>
   )

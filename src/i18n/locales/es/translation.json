@@ -17,7 +17,12 @@
       "projects": "Ver proyectos",
       "contact": "Contactame"
     },
-    "projectsPlaceholder": "Próximamente: un carrousel con mis proyectos 🚀"
+    "carousel": {
+  "viewProject": "Ver proyecto",
+  "prev": "Proyecto anterior",
+  "next": "Proyecto siguiente",
+  "goTo": "Ir a"
+}
   },
   "about": {
     "title": "Sobre mí:",

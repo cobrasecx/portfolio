@@ -17,7 +17,12 @@
       "projects": "Projects",
       "contact": "Contact me"
     },
-    "projectsPlaceholder": "Coming soon: a carousel with my projects 🚀"
+    "carousel": {
+  "viewProject": "View project",
+  "prev": "Previous project",
+  "next": "Next project",
+  "goTo": "Go to"
+}
   },
   "about": {
     "title": "About:",

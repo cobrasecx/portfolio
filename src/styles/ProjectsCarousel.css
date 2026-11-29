@@ -1,0 +1,61 @@
+.carousel__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.carousel__card {
+  border: 4px solid #d4af37;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #212529;
+  padding: 0 0 1rem;
+  text-align: center;
+  flex: 1;
+}
+
+.carousel__image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.carousel__title {
+  margin: 0.75rem 0;
+  font-size: 1.1rem;
+}
+
+.carousel__arrow {
+  background: none;
+  border: none;
+  color: #d4af37;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.carousel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background-color: #555;
+  padding: 0;
+  cursor: pointer;
+}
+
+.carousel__dot--active {
+  background-color: #d4af37;
+}
