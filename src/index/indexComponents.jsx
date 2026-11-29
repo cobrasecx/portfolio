@@ -7,6 +7,7 @@ import { Donations } from '../pages/donations/Donations'
 import { News } from '../pages/news/News'
 import { WriteUps } from '../pages/writeups/WriteUps'
 import { Blog } from '../pages/blog/Blog'
+import { BlogPost } from '../pages/blog/BlogPost'
 
 export {
   Error404,
@@ -17,5 +18,6 @@ export {
   Donations,
   News,
   WriteUps,
-  Blog
+  Blog,
+  BlogPost,
 }

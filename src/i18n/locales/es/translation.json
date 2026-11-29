@@ -102,8 +102,11 @@
     "rights": "Todos los derechos reservados."
   },
   "blog": {
-  "title": "Blog 📝",
-  "intro": "Pensamientos y notas sobre ciberseguridad, desarrollo web y este proyecto.",
-  "by": "por"
-}
+    "title": "Blog 📝",
+    "intro": "Pensamientos y notas sobre ciberseguridad, desarrollo web y este proyecto.",
+    "by": "por",
+    "readMore": "Leer más",
+    "back": "← Volver al Blog",
+    "notFound": "Artículo no encontrado."
+  }
 }

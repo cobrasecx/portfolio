@@ -7,14 +7,14 @@ import { useTranslation } from 'react-i18next'
 //     se traduce con t(`news.tags.${tag}`). Si agregás una categoría nueva, sumala también
 //     a "news.tags" en ambos JSON.
 // 🔗 link: opcional. Si no hay link, la tarjeta simplemente no muestra el botón.
-const NEWS = [  
+const NEWS = [
   {
     date: '2026-11-29',
     emoji: '🚀',
     tag: 'project',
     title: 'Modernizing this portfolio',
     text: 'Migrated deployment to GitHub Actions and keep shipping improvements: dark mode, i18n (EN/ES), and more.',
-  }
+  },
 ]
 
 // 🔽 Ordenamos de la más nueva a la más vieja, UNA sola vez, afuera del componente.

@@ -33,3 +33,7 @@
 .blog__title {
   margin-bottom: 0.5rem;
 }
+
+.blog-post__paragraph {
+  margin-bottom: 1rem;
+}
