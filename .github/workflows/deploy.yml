@@ -20,23 +20,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4          # clona tu repo en el runner
+      - uses: actions/checkout@v4 # clona tu repo en el runner
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'yarn'                     # cachea node_modules entre runs (más rápido)
+          cache: 'yarn' # cachea node_modules entre runs (más rápido)
       - run: yarn install --frozen-lockfile # instala EXACTAMENTE lo que dice yarn.lock
-      - run: yarn build                     # genera la carpeta /dist
+      - run: yarn build # genera la carpeta /dist
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist                      # empaqueta /dist como "artifact" de Pages
+          path: ./dist # empaqueta /dist como "artifact" de Pages
 
   deploy:
-    needs: build                            # espera a que build termine OK
+    needs: build # espera a que build termine OK
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4        # publica el artifact en GitHub Pages
+        uses: actions/deploy-pages@v4 # publica el artifact en GitHub Pages
