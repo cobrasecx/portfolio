@@ -1,0 +1,35 @@
+/* Tarjeta: el "marco dorado grueso" que pediste */
+.blog__card {
+  border: 4px solid #d4af37; /* dorado */
+  border-radius: 1rem;
+  overflow: hidden; /* recorta la imagen para que respete el redondeado */
+  background-color: #212529; /* mismo fondo oscuro fijo que usás en Contact */
+}
+
+/* Imagen: mismo criterio que .about__photo (borde blanco grueso),
+   pero rectangular y ocupando todo el ancho de la tarjeta */
+.blog__image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border: 4px solid #fff;
+  border-radius: 0.75rem;
+  margin: 0.75rem auto 0; /* la separa un poco del borde dorado de la tarjeta */
+  /* 🎯 ancho real = 100% - márgenes, así no toca el borde dorado */
+  width: calc(100% - 1.5rem);
+}
+
+.blog__body {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.blog__meta {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-bottom: 0.25rem;
+}
+
+.blog__title {
+  margin-bottom: 0.5rem;
+}

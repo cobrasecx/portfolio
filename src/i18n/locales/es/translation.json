@@ -4,6 +4,7 @@
     "projects": "Proyectos",
     "certifications": "Certificaciones",
     "writeups": "WriteUps",
+    "blog": "Blog",
     "news": "Novedades",
     "about": "Sobre mí",
     "contact": "Contacto",
@@ -99,5 +100,10 @@
   },
   "footer": {
     "rights": "Todos los derechos reservados."
-  }
+  },
+  "blog": {
+  "title": "Blog 📝",
+  "intro": "Pensamientos y notas sobre ciberseguridad, desarrollo web y este proyecto.",
+  "by": "por"
+}
 }
