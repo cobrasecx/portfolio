@@ -6,6 +6,7 @@ import { Certifications } from '../pages/certifications/Certifications'
 import { Donations } from '../pages/donations/Donations'
 import { News } from '../pages/news/News'
 import { WriteUps } from '../pages/writeups/WriteUps'
+import { Blog } from '../pages/blog/Blog'
 
 export {
   Error404,
@@ -16,4 +17,5 @@ export {
   Donations,
   News,
   WriteUps,
+  Blog
 }
