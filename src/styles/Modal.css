@@ -8,8 +8,8 @@
   background-color: rgba(0, 0, 0, 0.75);
   display: none;
   justify-content: center;
-  align-items: flex-start; /* 👈 cambiado: antes era "center" */
-  padding: 2rem 1rem; /* 👈 antes era "1rem": más aire arriba para que no quede pegado al navbar */
+  align-items: safe center;
+  padding: 1rem;
   overflow-y: auto;
 }
 
