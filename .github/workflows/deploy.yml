@@ -1,0 +1,42 @@
+name: Deploy to GitHub Pages
+
+# Se dispara automáticamente con cada push a main
+on:
+  push:
+    branches: [main]
+
+# Permisos mínimos que necesita el workflow para publicar en Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Evita que dos deploys corran en paralelo y se pisen
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # clona tu repo en el runner
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'yarn'                     # cachea node_modules entre runs (más rápido)
+      - run: yarn install --frozen-lockfile # instala EXACTAMENTE lo que dice yarn.lock
+      - run: yarn build                     # genera la carpeta /dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist                      # empaqueta /dist como "artifact" de Pages
+
+  deploy:
+    needs: build                            # espera a que build termine OK
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4        # publica el artifact en GitHub Pages
