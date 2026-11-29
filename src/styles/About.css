@@ -23,7 +23,7 @@
 
 /* Foto de perfil: tamaño fijo y circular */
 .about__photo {
-   display: block; /* 🎯 para que el margin: auto la centre de verdad */
+  display: block; /* 🎯 para que el margin: auto la centre de verdad */
   margin: 2rem auto 0; /* arriba 2rem (más abajo), auto a los lados (centrada), 0 abajo */
   width: 250px;
   height: 250px;

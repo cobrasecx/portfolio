@@ -175,13 +175,13 @@ export const Contact = () => {
                     className="btn btn-primary"
                     disabled={status === 'sending'}
                   >
-                  {status === 'sending' && (
-    <span
-      className="spinner-border spinner-border-sm me-2"
-      role="status"
-      aria-hidden="true"
-    ></span>
-  )}
+                    {status === 'sending' && (
+                      <span
+                        className="spinner-border spinner-border-sm me-2"
+                        role="status"
+                        aria-hidden="true"
+                      ></span>
+                    )}
                     {status === 'sending'
                       ? t('contact.sending')
                       : t('contact.send')}

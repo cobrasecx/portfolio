@@ -4,9 +4,8 @@ import { NavBar } from './components/container/NavBar'
 import { Footer } from './components/container/Footer'
 
 function App() {
-
   const location = useLocation() // 📍 nos da la ruta actual (ej. "/about", "/contact")
-	
+
   return (
     <div className="App min-vh-100 d-flex flex-column">
       <NavBar />
