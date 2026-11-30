@@ -63,7 +63,9 @@ export const FortuneCookie = () => {
         🥠
       </button>
 
-      {!isCracked && <p className="fortune__hint">{t('games.fortune.crackHint')}</p>}
+      {!isCracked && (
+        <p className="fortune__hint">{t('games.fortune.crackHint')}</p>
+      )}
 
       {isCracked && (
         <div className="fortune__paper">

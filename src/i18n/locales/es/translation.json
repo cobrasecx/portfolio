@@ -156,52 +156,52 @@
       }
     },
     "fortune": {
-  "crackHint": "Rompe la galleta",
-  "luckyNumbers": "Números de la suerte",
-  "newCookie": "Nueva galleta",
-  "openers": [
-    "Pronto, ",
-    "Antes de que termine la semana, ",
-    "Cuando menos lo esperes, ",
-    "En los silencios que vienen, ",
-    "Un encuentro casual te revelará que ",
-    "Antes de lo que imaginas, ",
-    "En el fondo, ya sabes que ",
-    "Más pronto de lo que crees, ",
-    "Para cuando cambie la estación, ",
-    "En silencio y sin aviso, ",
-    "Mirando hacia atrás, verás que ",
-    "Una pequeña señal de hoy sugiere que ",
-    "Si prestas mucha atención, ",
-    "Antes de que termine el mes, ",
-    "En algún momento del camino, "
-  ],
-  "middles": [
-    "la paciencia revelará lo que la prisa oculta",
-    "un pequeño riesgo abre una puerta mucho más grande",
-    "tu esfuerzo de hoy se convertirá en la ventaja de mañana",
-    "las personas adecuadas ya van de camino",
-    "una idea simple se transformará en algo más grande",
-    "lo que ahora parece incierto tendrá todo el sentido después",
-    "un viejo hábito por fin empezará a dar frutos",
-    "una nueva habilidad abrirá un camino inesperado",
-    "la parte más difícil del camino ya quedó atrás",
-    "una palabra amable llegará más lejos de lo que esperas",
-    "el siguiente paso es más pequeño de lo que parece",
-    "tu curiosidad te llevará a un buen lugar",
-    "un momento de calma encenderá una gran idea",
-    "el plan que dudabas saldrá bien",
-    "algo que construiste por fin será notado"
-  ],
-  "closers": [
-    ".",
-    ". Confía en el momento.",
-    ". Mantente curioso.",
-    ". Sigue adelante.",
-    ". El momento es el adecuado.",
-    ". La paciencia da sus frutos.",
-    ". Las cosas buenas toman tiempo."
-  ]
-}   
+      "crackHint": "Rompe la galleta",
+      "luckyNumbers": "Números de la suerte",
+      "newCookie": "Nueva galleta",
+      "openers": [
+        "Pronto, ",
+        "Antes de que termine la semana, ",
+        "Cuando menos lo esperes, ",
+        "En los silencios que vienen, ",
+        "Un encuentro casual te revelará que ",
+        "Antes de lo que imaginas, ",
+        "En el fondo, ya sabes que ",
+        "Más pronto de lo que crees, ",
+        "Para cuando cambie la estación, ",
+        "En silencio y sin aviso, ",
+        "Mirando hacia atrás, verás que ",
+        "Una pequeña señal de hoy sugiere que ",
+        "Si prestas mucha atención, ",
+        "Antes de que termine el mes, ",
+        "En algún momento del camino, "
+      ],
+      "middles": [
+        "la paciencia revelará lo que la prisa oculta",
+        "un pequeño riesgo abre una puerta mucho más grande",
+        "tu esfuerzo de hoy se convertirá en la ventaja de mañana",
+        "las personas adecuadas ya van de camino",
+        "una idea simple se transformará en algo más grande",
+        "lo que ahora parece incierto tendrá todo el sentido después",
+        "un viejo hábito por fin empezará a dar frutos",
+        "una nueva habilidad abrirá un camino inesperado",
+        "la parte más difícil del camino ya quedó atrás",
+        "una palabra amable llegará más lejos de lo que esperas",
+        "el siguiente paso es más pequeño de lo que parece",
+        "tu curiosidad te llevará a un buen lugar",
+        "un momento de calma encenderá una gran idea",
+        "el plan que dudabas saldrá bien",
+        "algo que construiste por fin será notado"
+      ],
+      "closers": [
+        ".",
+        ". Confía en el momento.",
+        ". Mantente curioso.",
+        ". Sigue adelante.",
+        ". El momento es el adecuado.",
+        ". La paciencia da sus frutos.",
+        ". Las cosas buenas toman tiempo."
+      ]
+    }
   }
 }
