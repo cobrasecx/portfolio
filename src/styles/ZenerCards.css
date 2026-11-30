@@ -1,0 +1,137 @@
+.zener {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+/* --- Métricas --- */
+.zener__stats {
+  font-weight: 600;
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+/* --- La carta --- */
+.zener__card {
+  width: 160px;
+  height: 220px;
+  border-radius: 12px;
+  border: 4px solid #d4af37; /* dorado, igual al resto del portfolio */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg, #1a1a2e);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.zener__back {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #d4af37;
+  opacity: 0.5;
+}
+
+/* --- Íconos de los símbolos (usan currentColor, ver JSX) --- */
+.zener__icon {
+  width: 70%;
+  height: 70%;
+  color: #d4af37;
+}
+
+.zener__card .zener__icon {
+  width: 55%;
+  height: 55%;
+}
+
+/* --- Resultado: acierto / fallo --- */
+.zener__result--hit,
+.zener__result--miss {
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  animation: zener-pop 0.25s ease;
+}
+
+.zener__result--hit {
+  color: #2e8b57; /* verde, igual al tono de los caños de FlappyClone */
+  background: rgba(46, 139, 87, 0.15);
+}
+
+.zener__result--miss {
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.15);
+}
+
+@keyframes zener-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Grilla de opciones (las 5 cartas para elegir) --- */
+.zener__options {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.zener__option {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #d4af37;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.zener__option:hover:not(:disabled) {
+  transform: translateY(-3px);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.zener__option:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+/* --- Botones de acción (siguiente carta / nuevo mazo) --- */
+.zener__next,
+.zener__reset {
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  background: #d4af37;
+  color: #1a1a2e;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.zener__next:hover,
+.zener__reset:hover {
+  opacity: 0.85;
+}
+
+/* --- Resumen al terminar el mazo --- */
+.zener__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}

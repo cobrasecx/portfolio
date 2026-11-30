@@ -118,19 +118,41 @@
   "games": {
     "list": {
       "tictactoe": "Tic-Tac-Toe",
-      "flappy": "Flappy Clone"
+      "flappy": "Flappy Clone",
+      "zener": "Zener Cards"
     },
     "tictactoe": {
       "turn": "{{player}}'s turn",
       "winner": "{{player}} wins! 🎉",
       "draw": "It's a draw 🤝",
-      "reset": "Reset"
+      "reset": "Reset",
+      "difficulty": {
+		  "easy": "Easy",
+		  "medium": "Medium",
+		  "hard": "Hard",
+		  "insane": "Insane"
+		  }
     },
     "flappy": {
       "score": "Score: {{score}}",
       "readyHint": "Click to start flying",
       "gameover": "Game Over — final score: {{score}}",
       "reset": "Play again"
-    }
+    },
+    "zener": {
+		"stats": "Hits: {{correct}} / {{total}}",
+		"finished": "Finished",
+		"newDeck": "New Deck",
+		"hit": "Hit!",
+		"miss": "Fail",
+		"next": "Next",
+		"symbols":{
+			"circle": "Circle",
+			"cross": "Cross",
+			"waves": "Waves",
+			"square": "Square",
+			"star": "Star"
+			}
+	}
   }
 }
