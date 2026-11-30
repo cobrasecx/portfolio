@@ -9,7 +9,10 @@ const PROJECTS_BASE_URL = 'https://cobrasecx.github.io'
 
 // 📝 Completá acá tus 5 elegidos (slug = el nombre de la carpeta/repo en GitHub Pages)
 const SELECTED_PROJECTS = [
-  { slug: 'shopping-cart-siete-oro-frontend', name: 'Siete de Oro: E-commerce' },
+  {
+    slug: 'shopping-cart-siete-oro-frontend',
+    name: 'Siete de Oro: E-commerce',
+  },
   { slug: 'car-workshop-frontend', name: 'SuperCar Workshop' },
   { slug: 'netflix-clone', name: 'Netflix Clone' },
   { slug: 'tasks-manager', name: 'Tasks Manager' },

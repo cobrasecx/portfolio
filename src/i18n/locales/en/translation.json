@@ -19,11 +19,11 @@
       "contact": "Contact me"
     },
     "carousel": {
-  "viewProject": "View project",
-  "prev": "Previous project",
-  "next": "Next project",
-  "goTo": "Go to"
-}
+      "viewProject": "View project",
+      "prev": "Previous project",
+      "next": "Next project",
+      "goTo": "Go to"
+    }
   },
   "about": {
     "title": "About:",
@@ -116,22 +116,21 @@
     "notFound": "Article not found."
   },
   "games": {
-  "list": {
-    "tictactoe": "Tic-Tac-Toe",
-    "flappy": "Flappy Clone"
-  },
-  "tictactoe": {
-    "turn": "{{player}}'s turn",
-    "winner": "{{player}} wins! 🎉",
-    "draw": "It's a draw 🤝",
-    "reset": "Reset"
-  },
-  "flappy": {
-    "score": "Score: {{score}}",
-    "readyHint": "Click to start flying",
-    "gameover": "Game Over — final score: {{score}}",
-    "reset": "Play again"
+    "list": {
+      "tictactoe": "Tic-Tac-Toe",
+      "flappy": "Flappy Clone"
+    },
+    "tictactoe": {
+      "turn": "{{player}}'s turn",
+      "winner": "{{player}} wins! 🎉",
+      "draw": "It's a draw 🤝",
+      "reset": "Reset"
+    },
+    "flappy": {
+      "score": "Score: {{score}}",
+      "readyHint": "Click to start flying",
+      "gameover": "Game Over — final score: {{score}}",
+      "reset": "Play again"
+    }
   }
 }
-}
-

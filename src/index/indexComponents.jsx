@@ -21,5 +21,5 @@ export {
   WriteUps,
   Blog,
   BlogPost,
-  Games
+  Games,
 }

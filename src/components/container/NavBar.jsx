@@ -99,7 +99,7 @@ export const NavBar = () => {
             <NavItem to="/certifications">{t('nav.certifications')}</NavItem>
             <NavItem to="/writeups">{t('nav.writeups')}</NavItem>
             <NavItem to="/blog">{t('nav.blog')}</NavItem>
-            <NavItem to="/news">{t('nav.news')}</NavItem>            
+            <NavItem to="/news">{t('nav.news')}</NavItem>
             <NavItem to="/about">{t('nav.about')}</NavItem>
             <NavItem to="/contact">{t('nav.contact')}</NavItem>
             <NavItem to="/games">{t('nav.games')}</NavItem>

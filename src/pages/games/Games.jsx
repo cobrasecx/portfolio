@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { TicTacToe } from '../../components/container/TicTacToe';
-import { FlappyClone } from '../../components/container/FlappyClone';
-import '../../styles/Games.css';
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { TicTacToe } from '../../components/container/TicTacToe'
+import { FlappyClone } from '../../components/container/FlappyClone'
+import '../../styles/Games.css'
 
 // Registro de juegos disponibles: cada entrada tiene un id único (lo que
 // se guarda en el estado del dropdown) y el componente a renderizar.
@@ -11,15 +11,15 @@ import '../../styles/Games.css';
 const GAMES = [
   { id: 'tictactoe', labelKey: 'games.list.tictactoe', Component: TicTacToe },
   { id: 'flappy', labelKey: 'games.list.flappy', Component: FlappyClone },
-];
+]
 
 export const Games = () => {
-  const { t } = useTranslation();
-  const [selectedGameId, setSelectedGameId] = useState(GAMES[0].id);
+  const { t } = useTranslation()
+  const [selectedGameId, setSelectedGameId] = useState(GAMES[0].id)
 
   // Busca en GAMES la entrada cuyo id coincide con la selección actual
-  const selectedGame = GAMES.find((game) => game.id === selectedGameId);
-  const SelectedComponent = selectedGame.Component;
+  const selectedGame = GAMES.find((game) => game.id === selectedGameId)
+  const SelectedComponent = selectedGame.Component
 
   return (
     <section className="games">
@@ -44,5 +44,5 @@ export const Games = () => {
         <SelectedComponent key={selectedGameId} />
       </div>
     </section>
-  );
+  )
 }
