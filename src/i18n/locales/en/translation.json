@@ -127,11 +127,11 @@
       "draw": "It's a draw 🤝",
       "reset": "Reset",
       "difficulty": {
-		  "easy": "Easy",
-		  "medium": "Medium",
-		  "hard": "Hard",
-		  "insane": "Insane"
-		  }
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard",
+        "insane": "Insane"
+      }
     },
     "flappy": {
       "score": "Score: {{score}}",
@@ -140,19 +140,19 @@
       "reset": "Play again"
     },
     "zener": {
-		"stats": "Hits: {{correct}} / {{total}}",
-		"finished": "Finished",
-		"newDeck": "New Deck",
-		"hit": "Hit!",
-		"miss": "Fail",
-		"next": "Next",
-		"symbols":{
-			"circle": "Circle",
-			"cross": "Cross",
-			"waves": "Waves",
-			"square": "Square",
-			"star": "Star"
-			}
-	}
+      "stats": "Hits: {{correct}} / {{total}}",
+      "finished": "Finished",
+      "newDeck": "New Deck",
+      "hit": "Hit!",
+      "miss": "Fail",
+      "next": "Next",
+      "symbols": {
+        "circle": "Circle",
+        "cross": "Cross",
+        "waves": "Waves",
+        "square": "Square",
+        "star": "Star"
+      }
+    }
   }
 }

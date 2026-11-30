@@ -127,11 +127,11 @@
       "draw": "Empate 🤝",
       "reset": "Reiniciar",
       "difficulty": {
-		  "easy": "Fácil",
-		  "medium": "Medio",
-		  "hard": "Difícil",
-		  "insane": "Demencial"
-		  }
+        "easy": "Fácil",
+        "medium": "Medio",
+        "hard": "Difícil",
+        "insane": "Demencial"
+      }
     },
     "flappy": {
       "score": "Puntos: {{score}}",
@@ -140,19 +140,19 @@
       "reset": "Jugar de nuevo"
     },
     "zener": {
-		"stats": "Aciertos: {{correct}} / {{total}}",
-		"finished": "Terminó",
-		"newDeck": "Nueva Baraja",
-		"hit": "Acierto!",
-		"miss": "Falló",
-		"next": "Siguiente",
-		"symbols":{
-			"circle": "Circulo",
-			"cross": "Cruz",
-			"waves": "Ondas",
-			"square": "Cuadrado",
-			"star": "Estrella"
-			}
-	}
+      "stats": "Aciertos: {{correct}} / {{total}}",
+      "finished": "Terminó",
+      "newDeck": "Nueva Baraja",
+      "hit": "Acierto!",
+      "miss": "Falló",
+      "next": "Siguiente",
+      "symbols": {
+        "circle": "Circulo",
+        "cross": "Cruz",
+        "waves": "Ondas",
+        "square": "Cuadrado",
+        "star": "Estrella"
+      }
+    }
   }
 }

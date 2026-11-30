@@ -9,32 +9,78 @@ const SYMBOLS = ['circle', 'cross', 'waves', 'square', 'star']
 const SYMBOL_ICONS = {
   circle: (
     <svg viewBox="0 0 100 100" className="zener__icon">
-      <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" strokeWidth="8" />
+      <circle
+        cx="50"
+        cy="50"
+        r="40"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="8"
+      />
     </svg>
   ),
   cross: (
     <svg viewBox="0 0 100 100" className="zener__icon">
-      <line x1="50" y1="10" x2="50" y2="90" stroke="currentColor" strokeWidth="8" />
-      <line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" strokeWidth="8" />
+      <line
+        x1="50"
+        y1="10"
+        x2="50"
+        y2="90"
+        stroke="currentColor"
+        strokeWidth="8"
+      />
+      <line
+        x1="10"
+        y1="50"
+        x2="90"
+        y2="50"
+        stroke="currentColor"
+        strokeWidth="8"
+      />
     </svg>
   ),
   waves: (
     <svg viewBox="0 0 100 100" className="zener__icon">
-      <path d="M10 35 Q 25 15, 40 35 T 70 35 T 100 35" fill="none" stroke="currentColor" strokeWidth="6" />
-      <path d="M10 60 Q 25 40, 40 60 T 70 60 T 100 60" fill="none" stroke="currentColor" strokeWidth="6" />
-      <path d="M10 85 Q 25 65, 40 85 T 70 85 T 100 85" fill="none" stroke="currentColor" strokeWidth="6" />
+      <path
+        d="M10 35 Q 25 15, 40 35 T 70 35 T 100 35"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="6"
+      />
+      <path
+        d="M10 60 Q 25 40, 40 60 T 70 60 T 100 60"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="6"
+      />
+      <path
+        d="M10 85 Q 25 65, 40 85 T 70 85 T 100 85"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="6"
+      />
     </svg>
   ),
   square: (
     <svg viewBox="0 0 100 100" className="zener__icon">
-      <rect x="15" y="15" width="70" height="70" fill="none" stroke="currentColor" strokeWidth="8" />
+      <rect
+        x="15"
+        y="15"
+        width="70"
+        height="70"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="8"
+      />
     </svg>
   ),
   star: (
     <svg viewBox="0 0 100 100" className="zener__icon">
       <polygon
         points="50,5 61,38 97,38 68,59 79,92 50,72 21,92 32,59 3,38 39,38"
-        fill="none" stroke="currentColor" strokeWidth="6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="6"
       />
     </svg>
   ),
@@ -107,7 +153,12 @@ export const ZenerCards = () => {
 
       {isDeckFinished ? (
         <div className="zener__summary">
-          <p>{t('games.zener.finished', { correct: stats.correct, total: stats.total })}</p>
+          <p>
+            {t('games.zener.finished', {
+              correct: stats.correct,
+              total: stats.total,
+            })}
+          </p>
           <button className="zener__reset" onClick={handleNewDeck}>
             {t('games.zener.newDeck')}
           </button>
@@ -115,14 +166,26 @@ export const ZenerCards = () => {
       ) : (
         <>
           <div className="zener__card">
-            {hasRevealed ? SYMBOL_ICONS[currentCard] : <span className="zener__back">?</span>}
+            {hasRevealed ? (
+              SYMBOL_ICONS[currentCard]
+            ) : (
+              <span className="zener__back">?</span>
+            )}
           </div>
 
           {hasRevealed && (
-            <p className={guess === currentCard ? 'zener__result--hit' : 'zener__result--miss'}>
+            <p
+              className={
+                guess === currentCard
+                  ? 'zener__result--hit'
+                  : 'zener__result--miss'
+              }
+            >
               {guess === currentCard
                 ? t('games.zener.hit')
-                : t('games.zener.miss', { answer: t(`games.zener.symbols.${currentCard}`) })}
+                : t('games.zener.miss', {
+                    answer: t(`games.zener.symbols.${currentCard}`),
+                  })}
             </p>
           )}
 
