@@ -8,6 +8,7 @@
     "news": "Novedades",
     "about": "Sobre mí",
     "contact": "Contacto",
+    "games": "Juegos",
     "donations": "Donaciones"
   },
   "home": {
@@ -113,5 +114,24 @@
     "readMore": "Leer más",
     "back": "← Volver al Blog",
     "notFound": "Artículo no encontrado."
+  },
+  "games": {
+  "list": {
+    "tictactoe": "Ta Te Ti",
+    "flappy": "Flappy Clone"
+  },
+  "tictactoe": {
+    "turn": "Turno de {{player}}",
+    "winner": "¡Ganó {{player}}! 🎉",
+    "draw": "Empate 🤝",
+    "reset": "Reiniciar"
+  },
+  "flappy": {
+    "score": "Puntos: {{score}}",
+    "readyHint": "Hacé click para empezar a volar",
+    "gameover": "Game Over — puntaje final: {{score}}",
+    "reset": "Jugar de nuevo"
   }
 }
+}
+

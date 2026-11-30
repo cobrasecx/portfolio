@@ -1,0 +1,25 @@
+.games {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: var(--section-spacing) 1rem;
+}
+
+.games__title {
+  font-weight: 700;
+}
+
+.games__dropdown {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 2px solid gold;
+  background: transparent;
+  cursor: pointer;
+}
+
+.games__board {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}

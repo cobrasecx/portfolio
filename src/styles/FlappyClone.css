@@ -1,0 +1,36 @@
+.flappy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 3px solid gold;
+  border-radius: 1rem;
+}
+
+.flappy__score {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.flappy__canvas {
+  background-color: #87ceeb; /* celeste tipo "cielo" */
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.flappy__hint,
+.flappy__gameover {
+  text-align: center;
+}
+
+.flappy__reset {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 2px solid gold;
+  background: transparent;
+  cursor: pointer;
+}

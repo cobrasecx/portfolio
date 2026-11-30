@@ -8,6 +8,7 @@
     "news": "News",
     "about": "About",
     "contact": "Contact",
+    "games": "Playground",
     "donations": "Donations"
   },
   "home": {
@@ -113,5 +114,24 @@
     "readMore": "Read more",
     "back": "← Back to Blog",
     "notFound": "Article not found."
+  },
+  "games": {
+  "list": {
+    "tictactoe": "Tic-Tac-Toe",
+    "flappy": "Flappy Clone"
+  },
+  "tictactoe": {
+    "turn": "{{player}}'s turn",
+    "winner": "{{player}} wins! 🎉",
+    "draw": "It's a draw 🤝",
+    "reset": "Reset"
+  },
+  "flappy": {
+    "score": "Score: {{score}}",
+    "readyHint": "Click to start flying",
+    "gameover": "Game Over — final score: {{score}}",
+    "reset": "Play again"
   }
 }
+}
+
