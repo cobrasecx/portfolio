@@ -117,7 +117,7 @@ export const FlappyClone = () => {
       animationFrameId.current = requestAnimationFrame(update)
     }
 
-        function draw(ctx) {
+    function draw(ctx) {
       ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
 
       // --- Sol: círculo simple arriba a la derecha ---

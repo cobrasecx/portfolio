@@ -16,14 +16,14 @@
   border-radius: 0.5rem;
   background: transparent;
   cursor: pointer;
-  }
+}
 
 .games__board {
   display: flex;
   justify-content: center;
   width: 100%;
-  padding: 1.5rem;                                    /* nuevo: aire adentro de la "tarjeta" */
-  border-radius: 0.75rem;                              /* nuevo: esquinas redondeadas */
+  padding: 1.5rem; /* nuevo: aire adentro de la "tarjeta" */
+  border-radius: 0.75rem; /* nuevo: esquinas redondeadas */
   color: #6e1423; /* bordó */
   background: transparent;
   border: none;

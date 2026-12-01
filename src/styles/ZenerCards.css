@@ -29,7 +29,7 @@
 
 .zener__back {
   font-size: 3.5rem;
-  font-weight: 700;  
+  font-weight: 700;
   opacity: 0.5;
   color: white;
 }
@@ -44,7 +44,7 @@
 
 .zener__card .zener__icon {
   width: 55%;
-  height: 55%;  
+  height: 55%;
 }
 
 /* --- Resultado: acierto / fallo --- */
@@ -82,14 +82,14 @@
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
-  justify-content: center;  
+  justify-content: center;
 }
 
 .zener__option {
   width: 64px;
   height: 64px;
   /* border: 2px solid #d4af37; */
-  border: 2px solid #6e1423;;
+  border: 2px solid #6e1423;
   border-radius: 10px;
   background: transparent;
   cursor: pointer;
@@ -98,7 +98,7 @@
   justify-content: center;
   transition:
     transform 0.15s ease,
-    background 0.15s ease; 
+    background 0.15s ease;
 }
 
 .zener__option:hover:not(:disabled) {
