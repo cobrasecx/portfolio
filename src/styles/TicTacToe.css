@@ -32,6 +32,7 @@
   background: transparent;
   cursor: pointer;
   transition: background-color 0.15s ease;
+  color: #6e1423;
 }
 
 .tictactoe__cell:hover {

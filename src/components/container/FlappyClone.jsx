@@ -117,26 +117,87 @@ export const FlappyClone = () => {
       animationFrameId.current = requestAnimationFrame(update)
     }
 
-    function draw(ctx) {
+        function draw(ctx) {
       ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
 
-      // Pájaro (círculo simple, sin sprites: liviano y rápido de renderizar)
-      ctx.fillStyle = '#ffd700' // dorado, en línea con el resto del portfolio
+      // --- Sol: círculo simple arriba a la derecha ---
       ctx.beginPath()
-      ctx.arc(BIRD_X, birdY.current, BIRD_RADIUS, 0, Math.PI * 2)
+      ctx.arc(270, 60, 30, 0, Math.PI * 2)
+      ctx.fillStyle = '#fff6b0'
       ctx.fill()
 
-      // Caños
+      // --- Nubes: cada una es un grupo de 4 círculos superpuestos, el
+      // truco clásico para simular la forma "abultada" de una nube sin
+      // necesitar un SVG aparte ---
+      function drawCloud(x, y) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'
+        ;[
+          [0, 0, 18],
+          [16, -6, 14],
+          [-16, -4, 13],
+          [30, 2, 11],
+        ].forEach(([dx, dy, r]) => {
+          ctx.beginPath()
+          ctx.arc(x + dx, y + dy, r, 0, Math.PI * 2)
+          ctx.fill()
+        })
+      }
+      drawCloud(70, 90)
+      drawCloud(220, 140)
+
+      // --- Caños (esto es lo que se había perdido) ---
       ctx.fillStyle = '#2e8b57'
       pipes.current.forEach((pipe) => {
-        ctx.fillRect(pipe.x, 0, PIPE_WIDTH, pipe.gapY) // caño de arriba
+        ctx.fillRect(pipe.x, 0, PIPE_WIDTH, pipe.gapY)
         ctx.fillRect(
           pipe.x,
           pipe.gapY + PIPE_GAP,
           PIPE_WIDTH,
           CANVAS_HEIGHT - (pipe.gapY + PIPE_GAP),
-        ) // caño de abajo
+        )
       })
+
+      // --- Pájaro: esfera dorada con degradado radial (da volumen/brillo,
+      // en vez de un círculo plano) + un par de alitas a los costados ---
+      ;[-1, 1].forEach((side) => {
+        ctx.beginPath()
+        // El 5to parámetro de ellipse() es la rotación: con esto se
+        // "inclinan" las alas hacia atrás sin necesitar transform/rotate
+        ctx.ellipse(
+          BIRD_X + side * BIRD_RADIUS * 0.7,
+          birdY.current - BIRD_RADIUS * 0.2,
+          BIRD_RADIUS * 0.9,
+          BIRD_RADIUS * 0.4,
+          side * 0.5,
+          0,
+          Math.PI * 2,
+        )
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'
+        ctx.fill()
+        ctx.strokeStyle = '#c9a227'
+        ctx.lineWidth = 1
+        ctx.stroke()
+      })
+
+      const bodyGradient = ctx.createRadialGradient(
+        BIRD_X - BIRD_RADIUS * 0.3,
+        birdY.current - BIRD_RADIUS * 0.3,
+        BIRD_RADIUS * 0.1,
+        BIRD_X,
+        birdY.current,
+        BIRD_RADIUS,
+      )
+      bodyGradient.addColorStop(0, '#fff6cc') // brillo claro arriba-izquierda
+      bodyGradient.addColorStop(0.5, '#ffd700')
+      bodyGradient.addColorStop(1, '#b8860b') // borde más oscuro, da volumen
+
+      ctx.beginPath()
+      ctx.arc(BIRD_X, birdY.current, BIRD_RADIUS, 0, Math.PI * 2)
+      ctx.fillStyle = bodyGradient
+      ctx.fill()
+      ctx.strokeStyle = '#8a6d1d'
+      ctx.lineWidth = 1.5
+      ctx.stroke()
     }
 
     animationFrameId.current = requestAnimationFrame(update)
