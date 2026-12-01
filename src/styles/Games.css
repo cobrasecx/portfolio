@@ -34,3 +34,13 @@
   border-radius: 0.75rem;
   background: linear-gradient(135deg, #f3e2a0, #d4af37 50%, #8a6d1d);
 }
+
+@media (max-width: 576px) {
+  .games {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .games__board {
+    padding: 0.75rem;
+  }
+}

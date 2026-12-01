@@ -4,6 +4,7 @@ import { TicTacToe } from '../../components/container/TicTacToe'
 import { FlappyClone } from '../../components/container/FlappyClone'
 import { ZenerCards } from '../../components/container/ZenerCards'
 import { FortuneCookie } from '../../components/container/FortuneCookie'
+import { Chess } from '../../components/container/Chess'
 import '../../styles/Games.css'
 
 // Registro de juegos disponibles: cada entrada tiene un id único (lo que
@@ -15,6 +16,7 @@ const GAMES = [
   { id: 'flappy', labelKey: 'games.list.flappy', Component: FlappyClone },
   { id: 'zener', labelKey: 'games.list.zener', Component: ZenerCards },
   { id: 'fortune', labelKey: 'games.list.fortune', Component: FortuneCookie },
+  { id: 'chess', labelKey: 'games.list.chess', Component: Chess },
 ]
 
 export const Games = () => {

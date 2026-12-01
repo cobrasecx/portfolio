@@ -120,7 +120,8 @@
       "tictactoe": "Tic-Tac-Toe",
       "flappy": "Flappy Clone",
       "zener": "Zener Cards",
-      "fortune": "Fortune Cookie"
+      "fortune": "Fortune Cookie",
+      "chess": "Chess"
     },
     "tictactoe": {
       "turn": "{{player}}'s turn",
@@ -202,6 +203,24 @@
         ". Patience pays off.",
         ". Good things take time."
       ]
+    },
+    "chess": {
+      "chooseColor": "Choose your color:",
+      "white": "White",
+      "black": "Black",
+      "difficulty": "Difficulty:",
+      "levels": {
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard"
+      },
+      "thinking": "Thinking...",
+      "turn": "Turn: {{color}}",
+      "checkmate": "Checkmate! {{winner}} wins",
+      "draw": "Draw",
+      "gameOver": "Game over",
+      "newGame": "New Game",
+      "check": "Check!"
     }
   }
 }

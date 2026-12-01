@@ -1,0 +1,79 @@
+/* Ajedrez */
+.chess {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+/* El ajedrez no necesita el padding ni el degradado de la tarjeta genérica */
+.games__board > .chess {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  width: 100%;
+  max-width: 520px; /* límite en PC para que no se estire demasiado */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+}
+
+/* El tablero se adapta al ancho disponible, con un mínimo razonable */
+.chess__board {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr); /* 🔑 filas iguales a las columnas */
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Cada casilla ocupa su fracción y centra la ficha */
+.chess__board > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0; /* 🔑 evita que el contenido empuje el ancho */
+  min-height: 0; /* 🔑 evita que el contenido empuje la altura */
+  font-size: clamp(1.2rem, 5.5vw, 2.4rem);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.1s ease;
+  overflow: hidden;
+}
+
+/* Punto para marcar movimientos legales en casillas vacías */
+.chess__square {
+  position: relative;
+}
+.chess__dot {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: rgba(20, 80, 20, 0.35);
+  pointer-events: none;
+}
+
+.chess__history {
+  max-width: 480px;
+  margin: 0 auto;
+  max-height: 80px;
+  overflow-y: auto;
+}
+.chess__history .badge {
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 576px) {
+  .chess__board {
+    max-width: 100%;
+  }
+}

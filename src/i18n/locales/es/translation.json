@@ -120,7 +120,8 @@
       "tictactoe": "Ta Te Ti",
       "flappy": "Flappy Clone",
       "zener": "Cartas Zener",
-      "fortune": "Galleta de la Fortuna"
+      "fortune": "Galleta de la Fortuna",
+      "chess": "Ajedrez"
     },
     "tictactoe": {
       "turn": "Turno de {{player}}",
@@ -202,6 +203,24 @@
         ". La paciencia da sus frutos.",
         ". Las cosas buenas toman tiempo."
       ]
+    },
+    "chess": {
+      "chooseColor": "Elegí tu color:",
+      "white": "Blancas",
+      "black": "Negras",
+      "difficulty": "Dificultad:",
+      "levels": {
+        "easy": "Fácil",
+        "medium": "Medio",
+        "hard": "Difícil"
+      },
+      "thinking": "Pensando...",
+      "turn": "Turno: {{color}}",
+      "checkmate": "¡Jaque mate! Ganó {{winner}}",
+      "draw": "Empate",
+      "gameOver": "Fin del juego",
+      "newGame": "Nueva partida",
+      "check": "¡Jaque!"
     }
   }
 }
