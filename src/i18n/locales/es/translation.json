@@ -22,7 +22,8 @@
       "viewProject": "Ver proyecto",
       "prev": "Proyecto anterior",
       "next": "Proyecto siguiente",
-      "goTo": "Ir a"
+      "goTo": "Ir a",
+      "viewCode": "Código"
     }
   },
   "about": {

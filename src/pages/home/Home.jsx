@@ -15,10 +15,6 @@ export const Home = () => {
 
         {/* 🎯 CTA: los dos botones de acción principal del Home */}
         <div className="home__cta d-flex justify-content-center gap-3 flex-wrap mt-4">
-          {/* <a href="#proyectos">: ancla que baja a la sección de proyectos más abajo en la MISMA página */}
-          <a href="#proyectos" className="btn btn-lg btn-primary">
-            {t('home.cta.projects')}
-          </a>
           {/* <Link to="/contact">: cambia de RUTA, por eso usa Link y no <a> */}
           <Link to="/contact" className="btn btn-lg btn-outline-light">
             {t('home.cta.contact')}

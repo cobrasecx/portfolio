@@ -1,61 +1,52 @@
-.carousel__wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  max-width: 500px;
+.projects-carousel {
+  max-width: 720px;
   margin: 0 auto;
 }
 
-.carousel__card {
-  border: 4px solid #d4af37;
-  border-radius: 1rem;
+.projects-carousel__card {
+  background: var(--bs-secondary-bg);
+  border-radius: 0.75rem;
   overflow: hidden;
-  background-color: #212529;
-  padding: 0 0 1rem;
-  text-align: center;
-  flex: 1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  max-width: 640px;
 }
 
-.carousel__image {
-  display: block;
+.projects-carousel__image {
   width: 100%;
-  height: 220px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: top;
+  display: block;
+  background: #222; /* placeholder mientras carga thum.io */
 }
 
-.carousel__title {
-  margin: 0.75rem 0;
-  font-size: 1.1rem;
+.projects-carousel__body {
+  padding: 1.25rem;
 }
 
-.carousel__arrow {
-  background: none;
-  border: none;
-  color: #d4af37;
-  font-size: 1.5rem;
-  cursor: pointer;
+.projects-carousel__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
 }
 
-.carousel__dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  width: 100%;
+.projects-carousel__desc {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
 }
 
-.carousel__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: none;
-  background-color: #555;
-  padding: 0;
-  cursor: pointer;
+.projects-carousel__tech {
+  margin-bottom: 1rem;
 }
 
-.carousel__dot--active {
-  background-color: #d4af37;
+/* Ajustes móvil */
+@media (max-width: 576px) {
+  .projects-carousel__body {
+    padding: 0.75rem;
+  }
+  .projects-carousel__title {
+    font-size: 1.1rem;
+  }
+  .projects-carousel__desc {
+    font-size: 0.875rem;
+  }
 }

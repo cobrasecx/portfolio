@@ -1,71 +1,101 @@
-// ProjectsCarousel.jsx — carrousel propio en React puro (sin el JS de Bootstrap),
-// para integrarse mejor con el resto de la app y mostrar manejo real de estado.
-import { useState } from 'react'
+// ProjectsCarousel.jsx — carrusel de proyectos destacados
 import { useTranslation } from 'react-i18next'
-import { PROJECTS } from '../../data/projects'
+import { FEATURED_PROJECTS } from '../../data/projects'
 import '../../styles/ProjectsCarousel.css'
 
 export const ProjectsCarousel = () => {
   const { t } = useTranslation()
-  // 🔢 index: qué proyecto del array se muestra ahora. Arranca en el primero (0).
-  const [index, setIndex] = useState(0)
-
-  // ⬅️ Resta 1, y si queda negativo, "da la vuelta" al último (PROJECTS.length - 1)
-  const goPrev = () =>
-    setIndex((prev) => (prev === 0 ? PROJECTS.length - 1 : prev - 1))
-
-  // ➡️ Suma 1, y si pasa del final, "da la vuelta" al primero (0)
-  // El operador % (módulo) hace ese "dar la vuelta" en una sola línea
-  const goNext = () => setIndex((prev) => (prev + 1) % PROJECTS.length)
-
-  const project = PROJECTS[index]
 
   return (
-    <div className="carousel__wrapper">
-      <button
-        onClick={goPrev}
-        className="carousel__arrow carousel__arrow--prev"
-        aria-label={t('home.carousel.prev')}
-      >
-        <i className="bi bi-chevron-left" aria-hidden="true"></i>
-      </button>
-
-      <article className="carousel__card">
-        <img
-          src={project.image}
-          alt={project.name}
-          className="carousel__image"
-        />
-        <h3 className="carousel__title">{project.name}</h3>
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-sm btn-outline-light"
-        >
-          {t('home.carousel.viewProject')}
-        </a>
-      </article>
-
-      <button
-        onClick={goNext}
-        className="carousel__arrow carousel__arrow--next"
-        aria-label={t('home.carousel.next')}
-      >
-        <i className="bi bi-chevron-right" aria-hidden="true"></i>
-      </button>
-
-      {/* 🔘 Puntitos indicadores: uno por proyecto, el actual resaltado */}
-      <div className="carousel__dots">
-        {PROJECTS.map((p, i) => (
+    <div
+      id="projectsCarousel"
+      className="carousel slide projects-carousel"
+      data-bs-ride="carousel"
+    >
+      {/* Indicadores (los puntitos de abajo) */}
+      <div className="carousel-indicators">
+        {FEATURED_PROJECTS.map((project, i) => (
           <button
-            key={p.slug}
-            onClick={() => setIndex(i)}
-            className={`carousel__dot ${i === index ? 'carousel__dot--active' : ''}`}
-            aria-label={`${t('home.carousel.goTo')} ${p.name}`}
+            key={project.id}
+            type="button"
+            data-bs-target="#projectsCarousel"
+            data-bs-slide-to={i}
+            className={i === 0 ? 'active' : ''}
+            aria-current={i === 0 ? 'true' : 'false'}
+            aria-label={`${t('home.carousel.goTo')} ${i + 1}`}
           />
         ))}
       </div>
+
+      {/* Slides */}
+      <div className="carousel-inner">
+        {FEATURED_PROJECTS.map((project, i) => (
+          <div
+            key={project.id}
+            className={`carousel-item${i === 0 ? ' active' : ''}`}
+          >
+            <article className="projects-carousel__card mx-auto">
+              <img
+                src={project.image}
+                alt={project.title}
+                className="projects-carousel__image"
+                loading="lazy"
+              />
+              <div className="projects-carousel__body">
+                <h3 className="projects-carousel__title">{project.title}</h3>
+                <p className="projects-carousel__desc">{project.description}</p>
+                <ul className="projects-carousel__tech list-unstyled d-flex flex-wrap gap-2 justify-content-center">
+                  {project.tech.map((tech) => (
+                    <li key={tech} className="badge text-bg-secondary">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+                <div className="d-flex justify-content-center gap-2">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-sm btn-primary"
+                  >
+                    {t('home.carousel.viewProject')}
+                  </a>
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-sm btn-outline-light"
+                    >
+                      {t('home.carousel.viewCode')}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+
+      {/* Controles prev/next */}
+      <button
+        className="carousel-control-prev"
+        type="button"
+        data-bs-target="#projectsCarousel"
+        data-bs-slide="prev"
+      >
+        <span className="carousel-control-prev-icon" aria-hidden="true" />
+        <span className="visually-hidden">{t('home.carousel.prev')}</span>
+      </button>
+      <button
+        className="carousel-control-next"
+        type="button"
+        data-bs-target="#projectsCarousel"
+        data-bs-slide="next"
+      >
+        <span className="carousel-control-next-icon" aria-hidden="true" />
+        <span className="visually-hidden">{t('home.carousel.next')}</span>
+      </button>
     </div>
   )
 }
