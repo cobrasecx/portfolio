@@ -40,8 +40,7 @@ export const FEATURED_PROJECTS = [
   {
     id: 'weather-app',
     title: 'Weather App',
-    description:
-      'Real-time weather forecast with geolocation and city search.',
+    description: 'Real-time weather forecast with geolocation and city search.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/5/https://cobrasecx.github.io/weather-app/',
     liveUrl: 'https://cobrasecx.github.io/weather-app/',
