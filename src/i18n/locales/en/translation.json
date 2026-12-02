@@ -119,7 +119,7 @@
   "games": {
     "list": {
       "tictactoe": "Tic-Tac-Toe",
-      "flappy": "Flappy Clone",
+      "flappy": "Flappy Snitch",
       "zener": "Zener Cards",
       "fortune": "Fortune Cookie",
       "chess": "Chess"
