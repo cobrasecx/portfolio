@@ -118,87 +118,173 @@ export const FlappyClone = () => {
     }
 
     function draw(ctx) {
-      ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
+   ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
 
-      // --- Sol: círculo simple arriba a la derecha ---
+  // --- Fondo: degradado cielo ---
+  const skyGradient = ctx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT)
+  skyGradient.addColorStop(0, '#87ceeb')
+  skyGradient.addColorStop(1, '#c9e9f6')
+  ctx.fillStyle = skyGradient
+  ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
+
+  // --- Sol con halo ---
+  ctx.beginPath()
+  ctx.arc(270, 60, 34, 0, Math.PI * 2)
+  ctx.fillStyle = 'rgba(255, 246, 176, 0.35)'
+  ctx.fill()
+  ctx.beginPath()
+  ctx.arc(270, 60, 24, 0, Math.PI * 2)
+  ctx.fillStyle = '#fff6b0'
+  ctx.fill()
+
+  // --- Nubes ---
+  function drawCloud(x, y) {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'
+    ;[
+      [0, 0, 18],
+      [16, -6, 14],
+      [-16, -4, 13],
+      [30, 2, 11],
+    ].forEach(([dx, dy, r]) => {
       ctx.beginPath()
-      ctx.arc(270, 60, 30, 0, Math.PI * 2)
-      ctx.fillStyle = '#fff6b0'
+      ctx.arc(x + dx, y + dy, r, 0, Math.PI * 2)
       ctx.fill()
+    })
+  }
+  drawCloud(70, 90)
+  drawCloud(220, 140)
 
-      // --- Nubes: cada una es un grupo de 4 círculos superpuestos, el
-      // truco clásico para simular la forma "abultada" de una nube sin
-      // necesitar un SVG aparte ---
-      function drawCloud(x, y) {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'
-        ;[
-          [0, 0, 18],
-          [16, -6, 14],
-          [-16, -4, 13],
-          [30, 2, 11],
-        ].forEach(([dx, dy, r]) => {
-          ctx.beginPath()
-          ctx.arc(x + dx, y + dy, r, 0, Math.PI * 2)
-          ctx.fill()
-        })
-      }
-      drawCloud(70, 90)
-      drawCloud(220, 140)
+  // --- Tubos con textura ---
+  pipes.current.forEach((pipe) => {
+    drawPipe(ctx, pipe.x, 0, PIPE_WIDTH, pipe.gapY, 'top')
+    drawPipe(
+      ctx,
+      pipe.x,
+      pipe.gapY + PIPE_GAP,
+      PIPE_WIDTH,
+      CANVAS_HEIGHT - (pipe.gapY + PIPE_GAP),
+      'bottom',
+    )
+  })
 
-      // --- Caños (esto es lo que se había perdido) ---
-      ctx.fillStyle = '#2e8b57'
-      pipes.current.forEach((pipe) => {
-        ctx.fillRect(pipe.x, 0, PIPE_WIDTH, pipe.gapY)
-        ctx.fillRect(
-          pipe.x,
-          pipe.gapY + PIPE_GAP,
-          PIPE_WIDTH,
-          CANVAS_HEIGHT - (pipe.gapY + PIPE_GAP),
-        )
-      })
+  // --- Snitch dorada ---
+  drawSnitch(ctx, BIRD_X, birdY.current, BIRD_RADIUS, frameCount.current)
+}
 
-      // --- Pájaro: esfera dorada con degradado radial (da volumen/brillo,
-      // en vez de un círculo plano) + un par de alitas a los costados ---
-      ;[-1, 1].forEach((side) => {
-        ctx.beginPath()
-        // El 5to parámetro de ellipse() es la rotación: con esto se
-        // "inclinan" las alas hacia atrás sin necesitar transform/rotate
-        ctx.ellipse(
-          BIRD_X + side * BIRD_RADIUS * 0.7,
-          birdY.current - BIRD_RADIUS * 0.2,
-          BIRD_RADIUS * 0.9,
-          BIRD_RADIUS * 0.4,
-          side * 0.5,
-          0,
-          Math.PI * 2,
-        )
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'
-        ctx.fill()
-        ctx.strokeStyle = '#c9a227'
-        ctx.lineWidth = 1
-        ctx.stroke()
-      })
+// 🟩 Tubo con degradado cilíndrico, brillo y boca oscura
+function drawPipe(ctx, x, y, w, h, side) {
+  if (h <= 0) return
 
-      const bodyGradient = ctx.createRadialGradient(
-        BIRD_X - BIRD_RADIUS * 0.3,
-        birdY.current - BIRD_RADIUS * 0.3,
-        BIRD_RADIUS * 0.1,
-        BIRD_X,
-        birdY.current,
-        BIRD_RADIUS,
-      )
-      bodyGradient.addColorStop(0, '#fff6cc') // brillo claro arriba-izquierda
-      bodyGradient.addColorStop(0.5, '#ffd700')
-      bodyGradient.addColorStop(1, '#b8860b') // borde más oscuro, da volumen
+  // Sombra suave para despegar el tubo del fondo
+  ctx.save()
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.25)'
+  ctx.shadowBlur = 6
+  ctx.shadowOffsetX = 2
+  ctx.shadowOffsetY = 2
 
-      ctx.beginPath()
-      ctx.arc(BIRD_X, birdY.current, BIRD_RADIUS, 0, Math.PI * 2)
-      ctx.fillStyle = bodyGradient
-      ctx.fill()
-      ctx.strokeStyle = '#8a6d1d'
-      ctx.lineWidth = 1.5
-      ctx.stroke()
-    }
+  // Cuerpo con degradado horizontal (izq. oscuro → centro claro → der. oscuro)
+  const bodyGradient = ctx.createLinearGradient(x, 0, x + w, 0)
+  bodyGradient.addColorStop(0, '#1e5e3a')
+  bodyGradient.addColorStop(0.35, '#3cb371')
+  bodyGradient.addColorStop(0.5, '#5fd68a') // brillo central
+  bodyGradient.addColorStop(0.65, '#3cb371')
+  bodyGradient.addColorStop(1, '#1e5e3a')
+  ctx.fillStyle = bodyGradient
+  ctx.fillRect(x, y, w, h)
+  ctx.restore()
+
+  // Boca del tubo: banda oscura de 6px en el extremo que da al hueco
+  const mouthH = 6
+  const mouthY = side === 'top' ? y + h - mouthH : y
+  ctx.fillStyle = '#14432a'
+  ctx.fillRect(x - 2, mouthY, w + 4, mouthH)
+
+  // Brillo vertical (reflejo de luz) a un lado del tubo
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.18)'
+  ctx.fillRect(x + w * 0.2, y, 3, h)
+}
+
+// 🟡 Snitch: esfera con surcos, alas de insecto y brillo
+function drawSnitch(ctx, cx, cy, r, frame) {
+ // --- Aleteo: oscila entre -1 y 1 según el frame ---
+  // Multiplicamos por 0.35 para que la inclinación sea sutil pero visible.
+  const flap = Math.sin(frame * 0.35) * 0.35
+
+  // --- Alas (detrás del cuerpo) ---
+  // Cuatro alas: dos por lado. El ángulo de cada una se suma al "flap"
+  // para que aleteen en sincronía, como una snitch real.
+  const wingConfigs = [
+    { side: -1, dy: -r * 0.5, angle: -0.6, rx: r * 1.6, ry: r * 0.55, alpha: 0.55 },
+    { side: -1, dy: r * 0.1, angle: -0.2, rx: r * 1.3, ry: r * 0.45, alpha: 0.45 },
+    { side: 1, dy: -r * 0.5, angle: 0.6, rx: r * 1.6, ry: r * 0.55, alpha: 0.55 },
+    { side: 1, dy: r * 0.1, angle: 0.2, rx: r * 1.3, ry: r * 0.45, alpha: 0.45 },
+  ]
+
+  wingConfigs.forEach(({ side, dy, angle, rx, ry, alpha }) => {
+    ctx.save()
+    ctx.translate(cx + side * r * 0.5, cy + dy)
+    // 🔑 El flap se suma al ángulo base. Como las alas de cada lado
+    // tienen ángulos opuestos, multiplicamos por "side" para que
+    // aleteen simétricamente.
+    ctx.rotate((angle + flap) * side)
+    ctx.beginPath()
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2)
+    ctx.fillStyle = `rgba(255, 250, 205, ${alpha})`
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(184, 134, 11, 0.5)'
+    ctx.lineWidth = 0.8
+    ctx.stroke()
+    // Vena central del ala
+    ctx.beginPath()
+    ctx.moveTo(-rx * 0.8, 0)
+    ctx.lineTo(rx * 0.8, 0)
+    ctx.strokeStyle = 'rgba(184, 134, 11, 0.35)'
+    ctx.stroke()
+    ctx.restore()
+  })
+
+  // --- Cuerpo esférico con degradado metálico ---
+  const bodyGradient = ctx.createRadialGradient(
+    cx - r * 0.35,
+    cy - r * 0.35,
+    r * 0.1,
+    cx,
+    cy,
+    r,
+  )
+  bodyGradient.addColorStop(0, '#fffbe6')
+  bodyGradient.addColorStop(0.35, '#ffe066')
+  bodyGradient.addColorStop(0.7, '#e6b800')
+  bodyGradient.addColorStop(1, '#8a6d1d')
+
+  ctx.beginPath()
+  ctx.arc(cx, cy, r, 0, Math.PI * 2)
+  ctx.fillStyle = bodyGradient
+  ctx.fill()
+  ctx.strokeStyle = '#7a5c14'
+  ctx.lineWidth = 1.2
+  ctx.stroke()
+
+  // --- Surcos de la snitch: dos elipses que cruzan el cuerpo ---
+  ctx.save()
+  ctx.beginPath()
+  ctx.arc(cx, cy, r, 0, Math.PI * 2)
+  ctx.clip() // recorta los surcos al círculo del cuerpo
+  ctx.strokeStyle = 'rgba(122, 92, 20, 0.55)'
+  ctx.lineWidth = 1.5
+  ;[-0.35, 0.35].forEach((offset) => {
+    ctx.beginPath()
+    ctx.ellipse(cx, cy + offset * r, r * 0.95, r * 0.35, 0, 0, Math.PI * 2)
+    ctx.stroke()
+  })
+  ctx.restore()
+
+  // --- Brillo superior ---
+  ctx.beginPath()
+  ctx.arc(cx - r * 0.3, cy - r * 0.35, r * 0.28, 0, Math.PI * 2)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.75)'
+  ctx.fill()
+}
 
     animationFrameId.current = requestAnimationFrame(update)
 
