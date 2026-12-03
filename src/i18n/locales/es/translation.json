@@ -139,8 +139,9 @@
     "flappy": {
       "score": "Puntos: {{score}}",
       "readyHint": "Hacé click para empezar a volar",
-      "gameover": "Game Over — puntaje final: {{score}}",
-      "reset": "Jugar de nuevo"
+      "gameover": "Finalizado — puntaje final: {{score}}",
+      "reset": "Jugar de nuevo",
+      "best": "Mejor: {{best}}"
     },
     "zener": {
       "stats": "Aciertos: {{correct}} / {{total}}",

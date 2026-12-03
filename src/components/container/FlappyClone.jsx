@@ -34,6 +34,14 @@ export const FlappyClone = () => {
   const pipes = useRef([]) // array de { x, gapY }
   const frameCount = useRef(0)
   const animationFrameId = useRef(null)
+  const [bestScore, setBestScore] = useState(() => {
+    try {
+      const saved = localStorage.getItem('flappySnitch.best')
+      return saved ? parseInt(saved, 10) : 0
+    } catch {
+      return 0
+    }
+  })
 
   // Estos sí son useState porque afectan lo que se renderiza en JSX
   // (el mensaje de "Game Over", el puntaje en pantalla, etc.)
@@ -322,6 +330,17 @@ export const FlappyClone = () => {
     return () => cancelAnimationFrame(animationFrameId.current)
   }, [status])
 
+  useEffect(() => {
+    if (status === 'gameover' && score > bestScore) {
+      setBestScore(score)
+      try {
+        localStorage.setItem('flappySnitch.best', score.toString())
+      } catch {
+        // localStorage puede fallar (modo privado, cuota llena); ignoramos
+      }
+    }
+  }, [status, score, bestScore])
+
   return (
     <div className="flappy">
       <p className="flappy__score">{t('games.flappy.score', { score })}</p>
@@ -345,6 +364,10 @@ export const FlappyClone = () => {
           </button>
         </div>
       )}
+      <p className="flappy__score">
+        {t('games.flappy.score', { score })} ·{' '}
+        {t('games.flappy.best', { best: bestScore })}
+      </p>
     </div>
   )
 }
