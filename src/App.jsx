@@ -35,6 +35,8 @@ function App() {
           <Route path="/blog/:slug" element={<Components.BlogPost />} />
 
           <Route path="/games" element={<Components.Games />} />
+          
+          <Route path="/projects" element={<Components.Projects />} />
 
           <Route path="*" element={<Components.Error404 />} />
         </Routes>

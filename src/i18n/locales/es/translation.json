@@ -26,6 +26,11 @@
       "viewCode": "Código"
     }
   },
+  "projects": {
+  "title": "Proyectos",
+  "intro": "Una selección de las cosas que he hecho.",
+  "all": "Todo"
+},
   "about": {
     "title": "Sobre mí:",
     "photoAlt": "Foto de Alberto Ayza",

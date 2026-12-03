@@ -65,37 +65,7 @@ export const NavBar = () => {
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <NavItem to="/">{t('nav.home')}</NavItem>
-
-            <li className="nav-item dropdown">
-              <button
-                type="button"
-                id="navbarDropdown"
-                className="nav-link dropdown-toggle"
-                data-bs-toggle="dropdown" // importante
-                aria-expanded="false"
-              >
-                {t('nav.projects')}
-              </button>
-
-              <ul
-                className="dropdown-menu text-center"
-                aria-labelledby="navbarDropdown"
-              >
-                {/* <a> en vez de <NavLink> porque son URLs externas.
-                    "key" ayuda a React a identificar cada elemento de la lista */}
-                {projects.map(({ slug, name }) => (
-                  <li key={slug}>
-                    <a
-                      href={`${PROJECTS_BASE_URL}/${slug}/`}
-                      className="dropdown-item nav-link"
-                    >
-                      <span className="site-project">{name}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-
+            <NavItem to="/projects">{t('nav.projects')}</NavItem>
             <NavItem to="/certifications">{t('nav.certifications')}</NavItem>
             <NavItem to="/writeups">{t('nav.writeups')}</NavItem>
             <NavItem to="/blog">{t('nav.blog')}</NavItem>

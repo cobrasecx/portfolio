@@ -1,0 +1,12 @@
+.projects__card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.projects__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.projects__image {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #222;
+}

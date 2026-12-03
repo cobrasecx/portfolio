@@ -9,6 +9,7 @@ import { WriteUps } from '../pages/writeups/WriteUps'
 import { Blog } from '../pages/blog/Blog'
 import { BlogPost } from '../pages/blog/BlogPost'
 import { Games } from '../pages/games/Games'
+import { Projects } from '../pages/projects/Projects'
 
 export {
   Error404,
@@ -22,4 +23,5 @@ export {
   Blog,
   BlogPost,
   Games,
+  Projects
 }

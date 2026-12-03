@@ -1,10 +1,11 @@
 // ProjectsCarousel.jsx — carrusel de proyectos destacados
 import { useTranslation } from 'react-i18next'
-import { FEATURED_PROJECTS } from '../../data/projects'
+import { ALL_PROJECTS } from '../../data/projects'
 import '../../styles/ProjectsCarousel.css'
 
 export const ProjectsCarousel = () => {
   const { t } = useTranslation()
+  const FEATURED_PROJECTS = ALL_PROJECTS.filter((p) => p.featured === true)
 
   return (
     <div
