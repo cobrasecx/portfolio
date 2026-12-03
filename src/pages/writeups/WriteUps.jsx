@@ -29,6 +29,34 @@ const WRITEUPS = [
     difficulty: 'easy',
     link: 'https://github.com/cobrasecx/docker-labs-writeups/blob/main/candy.md',
   },
+  {
+    date: '2025-11-25',
+    platform: 'DockerLabs',
+    machine: 'File',
+    difficulty: 'easy',
+    link: 'https://github.com/cobrasecx/docker-labs-writeups/blob/main/file.md',
+  },
+  {
+    date: '2025-11-19',
+    platform: 'DockerLabs',
+    machine: 'Psycho',
+    difficulty: 'easy',
+    link: 'https://github.com/cobrasecx/docker-labs-writeups/blob/main/psycho.md',
+  },
+  {
+    date: '2025-12-18',
+    platform: 'DockerLabs',
+    machine: 'Walking Dead',
+    difficulty: 'easy',
+    link: 'https://github.com/cobrasecx/docker-labs-writeups/blob/main/walking-dead.md',
+  },
+  {
+    date: '2025-12-3',
+    platform: 'DockerLabs',
+    machine: 'Who I Am',
+    difficulty: 'easy',
+    link: 'https://github.com/cobrasecx/docker-labs-writeups/blob/main/whoiam.md',
+  },  
 ]
 
 // 🔽 De la más nueva a la más vieja, igual que en News
