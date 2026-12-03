@@ -9,7 +9,7 @@ import '../../styles/WriteUps.css'
 //    así se traduce con t() igual que hicimos con los tags en News
 const WRITEUPS = [
   {
-    date: '2026-11-1',
+    date: '2026-11-01',
     platform: 'DockerLabs',
     machine: 'Elevator',
     difficulty: 'easy',
@@ -51,7 +51,7 @@ const WRITEUPS = [
     link: 'https://github.com/cobrasecx/docker-labs-writeups/blob/main/walking-dead.md',
   },
   {
-    date: '2025-12-3',
+    date: '2025-12-03',
     platform: 'DockerLabs',
     machine: 'Who I Am',
     difficulty: 'easy',
