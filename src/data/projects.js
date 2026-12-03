@@ -66,8 +66,7 @@ export const ALL_PROJECTS = [
   {
     id: 'countries-cities',
     title: 'Countries Cities',
-    description:
-      'A city finder.',
+    description: 'A city finder.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/countries-cities/',
     liveUrl: 'https://cobrasecx.github.io/countries-cities/',
@@ -77,8 +76,7 @@ export const ALL_PROJECTS = [
   {
     id: 'drum-machine',
     title: 'Drum Machine',
-    description:
-      'Drum machiche.',
+    description: 'Drum machiche.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/drum-machine/',
     liveUrl: 'https://cobrasecx.github.io/drum-machine/',
@@ -88,8 +86,7 @@ export const ALL_PROJECTS = [
   {
     id: 'song-finder',
     title: 'Song Finder',
-    description:
-      'Search a song.',
+    description: 'Search a song.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/song-finder/',
     liveUrl: 'https://cobrasecx.github.io/song-finder/',
@@ -99,8 +96,7 @@ export const ALL_PROJECTS = [
   {
     id: 'markdown-previewer',
     title: 'Markdown Previewer',
-    description:
-      'Convert to markdown mode.',
+    description: 'Convert to markdown mode.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/markdown-previewer/',
     liveUrl: 'https://cobrasecx.github.io/markdown-previewer/',
@@ -110,8 +106,7 @@ export const ALL_PROJECTS = [
   {
     id: 'random-quote-machine',
     title: 'Random Quote Machine',
-    description:
-      'Obtain quotes randomly.',
+    description: 'Obtain quotes randomly.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/random-quote-machine/',
     liveUrl: 'https://cobrasecx.github.io/random-quote-machine/',
@@ -121,8 +116,7 @@ export const ALL_PROJECTS = [
   {
     id: 'dog-finder-2',
     title: 'Dog Finder 2',
-    description:
-      'Search for doggies.',
+    description: 'Search for doggies.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/dog-finder-2/',
     liveUrl: 'https://cobrasecx.github.io/dog-finder-2/',
@@ -132,8 +126,7 @@ export const ALL_PROJECTS = [
   {
     id: 'js-calculator',
     title: 'JS Calculator',
-    description:
-      'Cool calculator in JS.',
+    description: 'Cool calculator in JS.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/js-calculator/',
     liveUrl: 'https://cobrasecx.github.io/js-calculator/',
@@ -143,8 +136,7 @@ export const ALL_PROJECTS = [
   {
     id: 'to-do-list',
     title: 'To-Do List',
-    description:
-      'Keep hold your pendients.',
+    description: 'Keep hold your pendients.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/to-do-list/',
     liveUrl: 'https://cobrasecx.github.io/to-do-list/',
@@ -154,8 +146,7 @@ export const ALL_PROJECTS = [
   {
     id: 'notes',
     title: 'Notes',
-    description:
-      'Write your notes.',
+    description: 'Write your notes.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/notes/',
     liveUrl: 'https://cobrasecx.github.io/notes/',
@@ -165,8 +156,7 @@ export const ALL_PROJECTS = [
   {
     id: 'contacts-list',
     title: 'Contact List',
-    description:
-      'Add your contacts.',
+    description: 'Add your contacts.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/contacts-list/',
     liveUrl: 'https://cobrasecx.github.io/contacts-list/',
@@ -176,8 +166,7 @@ export const ALL_PROJECTS = [
   {
     id: 'tasks-manager',
     title: 'Task Manager',
-    description:
-      'Manage your tasks.',
+    description: 'Manage your tasks.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/tasks-manager/',
     liveUrl: 'https://cobrasecx.github.io/tasks-manager/',
@@ -187,8 +176,7 @@ export const ALL_PROJECTS = [
   {
     id: '25-5-clock',
     title: 'Pomodore Clock',
-    description:
-      'Organize your activity.',
+    description: 'Organize your activity.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/25-5-clock/',
     liveUrl: 'https://cobrasecx.github.io/25-5-clock/',
@@ -198,8 +186,7 @@ export const ALL_PROJECTS = [
   {
     id: 'shopping-cart-siete-oro-frontend',
     title: 'Siete de Oro: E-commerce',
-    description:
-      'Simple E-Commerce.',
+    description: 'Simple E-Commerce.',
     image:
       'https://image.thum.io/get/auth/79170-cobrasec/width/800/crop/600/wait/3/https://cobrasecx.github.io/shopping-cart-siete-oro-frontend/',
     liveUrl: 'https://cobrasecx.github.io/shopping-cart-siete-oro-frontend/',

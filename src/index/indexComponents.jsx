@@ -23,5 +23,5 @@ export {
   Blog,
   BlogPost,
   Games,
-  Projects
+  Projects,
 }

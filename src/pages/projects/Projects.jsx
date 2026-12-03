@@ -14,9 +14,10 @@ export const Projects = () => {
     return ['all', ...Array.from(set).sort()]
   }, [])
 
-  const filtered = activeTech === 'all'
-    ? ALL_PROJECTS
-    : ALL_PROJECTS.filter((p) => p.tech.includes(activeTech))
+  const filtered =
+    activeTech === 'all'
+      ? ALL_PROJECTS
+      : ALL_PROJECTS.filter((p) => p.tech.includes(activeTech))
 
   return (
     <div className="container section-spacing">
@@ -42,22 +43,41 @@ export const Projects = () => {
           <div key={project.id} className="col-12 col-md-6 col-lg-4">
             <article className="card h-100 projects__card">
               {project.image && (
-                <img src={project.image} alt={project.title} className="card-img-top projects__image" loading="lazy" />
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="card-img-top projects__image"
+                  loading="lazy"
+                />
               )}
               <div className="card-body d-flex flex-column">
                 <h3 className="card-title h5">{project.title}</h3>
-                <p className="card-text small flex-grow-1">{project.description}</p>
+                <p className="card-text small flex-grow-1">
+                  {project.description}
+                </p>
                 <div className="d-flex flex-wrap gap-1 mb-2">
                   {project.tech.map((t) => (
-                    <span key={t} className="badge text-bg-secondary small">{t}</span>
+                    <span key={t} className="badge text-bg-secondary small">
+                      {t}
+                    </span>
                   ))}
                 </div>
                 <div className="d-flex gap-2">
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-sm btn-primary"
+                  >
                     {t('home.carousel.viewProject')}
                   </a>
                   {project.repoUrl && (
-                    <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-outline-light">
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-sm btn-outline-light"
+                    >
                       {t('home.carousel.viewCode')}
                     </a>
                   )}

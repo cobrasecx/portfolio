@@ -56,7 +56,7 @@ const WRITEUPS = [
     machine: 'Who I Am',
     difficulty: 'easy',
     link: 'https://github.com/cobrasecx/docker-labs-writeups/blob/main/whoiam.md',
-  },  
+  },
 ]
 
 // 🔽 De la más nueva a la más vieja, igual que en News

@@ -19,7 +19,8 @@ export const BLOG_POSTS = [
       "This portfolio itself is proof of that mindset: instead of depending only on third-party profiles, I'm investing time in a space I fully own and control.",
     ],
   },
-  {id: 'why-your-business-needs-cybersecurity',
+  {
+    id: 'why-your-business-needs-cybersecurity',
     date: '2026-12-03',
     author: 'betoayza',
     image: 'img/blog/why-your-business-needs-cybersecurity.svg',
@@ -28,7 +29,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Ignoring cybersecurity is a costly mistake. A single breach can wipe out trust, data and revenue overnight.',
     content: [
-      "Many small and medium businesses still treat cybersecurity as something only large corporations need to worry about. The reality is the opposite: attackers often target smaller companies precisely because they assume protections are weaker and the potential payoff is still worth it.",
+      'Many small and medium businesses still treat cybersecurity as something only large corporations need to worry about. The reality is the opposite: attackers often target smaller companies precisely because they assume protections are weaker and the potential payoff is still worth it.',
       'A data breach does not just expose customer information. It damages the trust you spent years building. Customers who lose confidence in how you handle their data rarely come back, and word travels fast in a connected world.',
       'The financial impact goes beyond the immediate incident. Recovery costs, legal fees, regulatory fines and lost business can add up to far more than the price of preventing the attack in the first place. For a small business, a single serious incident can be enough to close the doors.',
       'Basic hygiene goes a long way: strong and unique passwords, multi-factor authentication, regular backups, patched software and a team that knows how to recognize a phishing email. None of these require a huge budget, but together they close the door on the vast majority of opportunistic attacks.',

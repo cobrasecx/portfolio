@@ -27,10 +27,10 @@
     }
   },
   "projects": {
-  "title": "Projects",
-  "intro": "A selection of things I've built.",
-  "all": "All"
-},
+    "title": "Projects",
+    "intro": "A selection of things I've built.",
+    "all": "All"
+  },
   "about": {
     "title": "About:",
     "photoAlt": "Photo of Alberto Ayza",

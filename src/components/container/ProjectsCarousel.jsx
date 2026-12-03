@@ -51,7 +51,7 @@ export const ProjectsCarousel = () => {
                       {tech}
                     </li>
                   ))}
-                </ul>                
+                </ul>
               </div>
             </article>
           </div>
