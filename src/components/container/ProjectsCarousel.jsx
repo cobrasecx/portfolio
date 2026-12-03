@@ -51,27 +51,7 @@ export const ProjectsCarousel = () => {
                       {tech}
                     </li>
                   ))}
-                </ul>
-                <div className="d-flex justify-content-center gap-2">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-sm btn-primary"
-                  >
-                    {t('home.carousel.viewProject')}
-                  </a>
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-sm btn-outline-light"
-                    >
-                      {t('home.carousel.viewCode')}
-                    </a>
-                  )}
-                </div>
+                </ul>                
               </div>
             </article>
           </div>
