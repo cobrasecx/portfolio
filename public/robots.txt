@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cobrasecx.github.io/portfolio/sitemap.xml
