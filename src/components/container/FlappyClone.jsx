@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import '../../styles/FlappyClone.css'
+import wingUrl from '../../assets/wing.svg'
 
 // --- Constantes de configuración del juego ---
 // Tenerlas acá arriba facilita ajustar la dificultad sin buscar números
@@ -21,6 +22,7 @@ export const FlappyClone = () => {
 
   // Referencia al elemento <canvas> del DOM, para poder dibujar sobre él
   const canvasRef = useRef(null)
+  const wingImageRef = useRef(null) //useRef para alas por SVG
 
   // --- Por qué useRef y no useState para la física del juego ---
   // El juego corre a ~60 fotogramas por segundo. Si guardáramos la posición
@@ -47,6 +49,7 @@ export const FlappyClone = () => {
   // (el mensaje de "Game Over", el puntaje en pantalla, etc.)
   const [score, setScore] = useState(0)
   const [status, setStatus] = useState('ready') // 'ready' | 'playing' | 'gameover'
+  
 
   // Hace que el pájaro "salte": le da un impulso negativo en Y
   function flap() {
@@ -63,6 +66,15 @@ export const FlappyClone = () => {
     setScore(0)
     setStatus('ready')
   }
+  
+  // cargar la imagen del snitch
+  useEffect(() => {
+  const img = new Image()
+  img.src = wingUrl
+  img.onload = () => {
+    wingImageRef.current = img
+  }
+}, [])
 
   // El game loop principal: se vuelve a ejecutar solo cuando cambia `status`
   // (arranca al pasar a 'playing', se detiene al llegar a 'gameover')
@@ -212,115 +224,63 @@ export const FlappyClone = () => {
       ctx.fillRect(x + w * 0.2, y, 3, h)
     }
 
-    // 🟡 Snitch: esfera con surcos, alas de insecto y brillo
-    function drawSnitch(ctx, cx, cy, r, frame) {
-      // --- Aleteo: oscila entre -1 y 1 según el frame ---
-      // Multiplicamos por 0.35 para que la inclinación sea sutil pero visible.
-      const flap = Math.sin(frame * 0.35) * 0.35
+function drawSnitch(ctx, cx, cy, r, frame) {
+  // Aleteo: oscila suavemente
+  const flap = Math.sin(frame * 0.35) * 0.05
 
-      // --- Alas (detrás del cuerpo) ---
-      // Cuatro alas: dos por lado. El ángulo de cada una se suma al "flap"
-      // para que aleteen en sincronía, como una snitch real.
-      const wingConfigs = [
-        {
-          side: -1,
-          dy: -r * 0.5,
-          angle: -0.6,
-          rx: r * 1.6,
-          ry: r * 0.55,
-          alpha: 0.55,
-        },
-        {
-          side: -1,
-          dy: r * 0.1,
-          angle: -0.2,
-          rx: r * 1.3,
-          ry: r * 0.45,
-          alpha: 0.45,
-        },
-        {
-          side: 1,
-          dy: -r * 0.5,
-          angle: 0.6,
-          rx: r * 1.6,
-          ry: r * 0.55,
-          alpha: 0.55,
-        },
-        {
-          side: 1,
-          dy: r * 0.1,
-          angle: 0.2,
-          rx: r * 1.3,
-          ry: r * 0.45,
-          alpha: 0.45,
-        },
-      ]
+  // --- Alas (detrás del cuerpo) ---
+  const wingImage = wingImageRef.current
+  if (wingImage) {
+    const wingConfigs = [
+      // Ala izquierda (espejada): side = -1
+      { side: -1, dy: -r * 0.3, scale: 0.06, baseAngle: 0.6 },
+      // Ala derecha (normal): side = 1
+      { side: 1, dy: -r * 0.3, scale: 0.06, baseAngle: 0.6 },
+      // Ala izquierda inferior (espejada)
+      // { side: -1, dy: r * 0.7, scale: 0.04, baseAngle: 1.1 },
+      // Ala derecha inferior (normal)
+      //{ side: 1, dy: r * 0.7, scale: 0.04, baseAngle: 1.1 },
+    ]
 
-      wingConfigs.forEach(({ side, dy, angle, rx, ry, alpha }) => {
-        ctx.save()
-        ctx.translate(cx + side * r * 0.5, cy + dy)
-        // 🔑 El flap se suma al ángulo base. Como las alas de cada lado
-        // tienen ángulos opuestos, multiplicamos por "side" para que
-        // aleteen simétricamente.
-        ctx.rotate((angle + flap) * side)
-        ctx.beginPath()
-        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(255, 250, 205, ${alpha})`
-        ctx.fill()
-        ctx.strokeStyle = 'rgba(184, 134, 11, 0.5)'
-        ctx.lineWidth = 0.8
-        ctx.stroke()
-        // Vena central del ala
-        ctx.beginPath()
-        ctx.moveTo(-rx * 0.8, 0)
-        ctx.lineTo(rx * 0.8, 0)
-        ctx.strokeStyle = 'rgba(184, 134, 11, 0.35)'
-        ctx.stroke()
-        ctx.restore()
-      })
-
-      // --- Cuerpo esférico con degradado metálico ---
-      const bodyGradient = ctx.createRadialGradient(
-        cx - r * 0.35,
-        cy - r * 0.35,
-        r * 0.1,
-        cx,
-        cy,
-        r,
-      )
-      bodyGradient.addColorStop(0, '#fffbe6')
-      bodyGradient.addColorStop(0.35, '#ffe066')
-      bodyGradient.addColorStop(0.7, '#e6b800')
-      bodyGradient.addColorStop(1, '#8a6d1d')
-
-      ctx.beginPath()
-      ctx.arc(cx, cy, r, 0, Math.PI * 2)
-      ctx.fillStyle = bodyGradient
-      ctx.fill()
-      ctx.strokeStyle = '#7a5c14'
-      ctx.lineWidth = 1.2
-      ctx.stroke()
-
-      // --- Surcos de la snitch: dos elipses que cruzan el cuerpo ---
+    wingConfigs.forEach(({ side, dy, scale, baseAngle }) => {
       ctx.save()
-      ctx.beginPath()
-      ctx.arc(cx, cy, r, 0, Math.PI * 2)
-      ctx.clip() // recorta los surcos al círculo del cuerpo
-      ctx.strokeStyle = 'rgba(122, 92, 20, 0.55)'
-      ctx.lineWidth = 1.5
-      ;[-0.35, 0.35].forEach((offset) => {
-        ctx.beginPath()
-        ctx.ellipse(cx, cy + offset * r, r * 0.95, r * 0.35, 0, 0, Math.PI * 2)
-        ctx.stroke()
-      })
+      ctx.translate(cx + side * r * 2.5, cy + dy)
+      ctx.rotate(side * baseAngle + flap * side)
+      ctx.scale(side * scale, scale)
+      ctx.drawImage(wingImage, -256, -256, 512, 512)
       ctx.restore()
+    })
+  }
 
-      // --- Brillo superior ---
-      ctx.beginPath()
-      ctx.arc(cx - r * 0.3, cy - r * 0.35, r * 0.28, 0, Math.PI * 2)
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)'
-      ctx.fill()
-    }
+  // --- Cuerpo esférico con degradado metálico ---
+  const bodyGradient = ctx.createRadialGradient(
+    cx - r * 0.35,
+    cy - r * 0.35,
+    r * 0.1,
+    cx,
+    cy,
+    r,
+  )
+  bodyGradient.addColorStop(0, '#fffbe6')
+  bodyGradient.addColorStop(0.35, '#ffe066')
+  bodyGradient.addColorStop(0.7, '#e6b800')
+  bodyGradient.addColorStop(1, '#8a6d1d')
+
+  ctx.beginPath()
+  ctx.arc(cx, cy, r, 0, Math.PI * 2)
+  ctx.fillStyle = bodyGradient
+  ctx.fill()
+  ctx.strokeStyle = '#7a5c14'
+  ctx.lineWidth = 1.2
+  ctx.stroke()
+
+  // --- Brillo superior (opcional, para darle un toque de esfera) ---
+  ctx.beginPath()
+  ctx.arc(cx - r * 0.3, cy - r * 0.35, r * 0.28, 0, Math.PI * 2)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.6)'
+  ctx.fill()
+}
+
 
     animationFrameId.current = requestAnimationFrame(update)
 
@@ -343,8 +303,6 @@ export const FlappyClone = () => {
 
   return (
     <div className="flappy">
-      <p className="flappy__score">{t('games.flappy.score', { score })}</p>
-
       <canvas
         ref={canvasRef}
         width={CANVAS_WIDTH}
