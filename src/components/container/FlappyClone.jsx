@@ -49,7 +49,6 @@ export const FlappyClone = () => {
   // (el mensaje de "Game Over", el puntaje en pantalla, etc.)
   const [score, setScore] = useState(0)
   const [status, setStatus] = useState('ready') // 'ready' | 'playing' | 'gameover'
-  
 
   // Hace que el pájaro "salte": le da un impulso negativo en Y
   function flap() {
@@ -66,15 +65,15 @@ export const FlappyClone = () => {
     setScore(0)
     setStatus('ready')
   }
-  
+
   // cargar la imagen del snitch
   useEffect(() => {
-  const img = new Image()
-  img.src = wingUrl
-  img.onload = () => {
-    wingImageRef.current = img
-  }
-}, [])
+    const img = new Image()
+    img.src = wingUrl
+    img.onload = () => {
+      wingImageRef.current = img
+    }
+  }, [])
 
   // El game loop principal: se vuelve a ejecutar solo cuando cambia `status`
   // (arranca al pasar a 'playing', se detiene al llegar a 'gameover')
@@ -224,63 +223,62 @@ export const FlappyClone = () => {
       ctx.fillRect(x + w * 0.2, y, 3, h)
     }
 
-function drawSnitch(ctx, cx, cy, r, frame) {
-  // Aleteo: oscila suavemente
-  const flap = Math.sin(frame * 0.35) * 0.05
+    function drawSnitch(ctx, cx, cy, r, frame) {
+      // Aleteo: oscila suavemente
+      const flap = Math.sin(frame * 0.5) * 0.2
 
-  // --- Alas (detrás del cuerpo) ---
-  const wingImage = wingImageRef.current
-  if (wingImage) {
-    const wingConfigs = [
-      // Ala izquierda (espejada): side = -1
-      { side: -1, dy: -r * 0.3, scale: 0.06, baseAngle: 0.6 },
-      // Ala derecha (normal): side = 1
-      { side: 1, dy: -r * 0.3, scale: 0.06, baseAngle: 0.6 },
-      // Ala izquierda inferior (espejada)
-      // { side: -1, dy: r * 0.7, scale: 0.04, baseAngle: 1.1 },
-      // Ala derecha inferior (normal)
-      //{ side: 1, dy: r * 0.7, scale: 0.04, baseAngle: 1.1 },
-    ]
+      // --- Alas (detrás del cuerpo) ---
+      const wingImage = wingImageRef.current
+      if (wingImage) {
+        const wingConfigs = [
+          // Ala izquierda (espejada): side = -1
+          { side: -1, dy: -r * 0.3, scale: 0.06, baseAngle: 0.6 },
+          // Ala derecha (normal): side = 1
+          { side: 1, dy: -r * 0.3, scale: 0.06, baseAngle: 0.6 },
+          // Ala izquierda inferior (espejada)
+          // { side: -1, dy: r * 0.7, scale: 0.04, baseAngle: 1.1 },
+          // Ala derecha inferior (normal)
+          //{ side: 1, dy: r * 0.7, scale: 0.04, baseAngle: 1.1 },
+        ]
 
-    wingConfigs.forEach(({ side, dy, scale, baseAngle }) => {
-      ctx.save()
-      ctx.translate(cx + side * r * 2.5, cy + dy)
-      ctx.rotate(side * baseAngle + flap * side)
-      ctx.scale(side * scale, scale)
-      ctx.drawImage(wingImage, -256, -256, 512, 512)
-      ctx.restore()
-    })
-  }
+        wingConfigs.forEach(({ side, dy, scale, baseAngle }) => {
+          ctx.save()
+          ctx.translate(cx + side * r * 2.5, cy + dy)
+          ctx.rotate(side * baseAngle + flap * side)
+          ctx.scale(side * scale, scale)
+          ctx.drawImage(wingImage, -256, -256, 512, 512)
+          ctx.restore()
+        })
+      }
 
-  // --- Cuerpo esférico con degradado metálico ---
-  const bodyGradient = ctx.createRadialGradient(
-    cx - r * 0.35,
-    cy - r * 0.35,
-    r * 0.1,
-    cx,
-    cy,
-    r,
-  )
-  bodyGradient.addColorStop(0, '#fffbe6')
-  bodyGradient.addColorStop(0.35, '#ffe066')
-  bodyGradient.addColorStop(0.7, '#e6b800')
-  bodyGradient.addColorStop(1, '#8a6d1d')
+      // --- Cuerpo esférico con degradado metálico ---
+      const bodyGradient = ctx.createRadialGradient(
+        cx - r * 0.35,
+        cy - r * 0.35,
+        r * 0.1,
+        cx,
+        cy,
+        r,
+      )
+      bodyGradient.addColorStop(0, '#fffbe6')
+      bodyGradient.addColorStop(0.35, '#ffe066')
+      bodyGradient.addColorStop(0.7, '#e6b800')
+      bodyGradient.addColorStop(1, '#8a6d1d')
 
-  ctx.beginPath()
-  ctx.arc(cx, cy, r, 0, Math.PI * 2)
-  ctx.fillStyle = bodyGradient
-  ctx.fill()
-  ctx.strokeStyle = '#7a5c14'
-  ctx.lineWidth = 1.2
-  ctx.stroke()
+      ctx.beginPath()
+      ctx.arc(cx, cy, r, 0, Math.PI * 2)
+      ctx.fillStyle = bodyGradient
+      ctx.fill()
+      ctx.strokeStyle = '#7a5c14'
+      ctx.lineWidth = 1.2
+      ctx.stroke()
 
-  // --- Brillo superior (opcional, para darle un toque de esfera) ---
-  ctx.beginPath()
-  ctx.arc(cx - r * 0.3, cy - r * 0.35, r * 0.28, 0, Math.PI * 2)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.6)'
-  ctx.fill()
-}
-
+      // --- Brillo superior (opcional, para darle un toque de esfera) ---
+      ctx.beginPath()
+      ctx.arc(cx - r * 0.3, cy - r * 0.35, r * 0.28, 0, Math.PI * 2)
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.6)'
+      ctx.fill()
+    }
 
     animationFrameId.current = requestAnimationFrame(update)
 
