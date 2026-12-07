@@ -15,6 +15,13 @@ const NEWS = [
     title: 'Modernizing this portfolio',
     text: 'Migrated deployment to GitHub Actions and keep shipping improvements: dark mode, i18n (EN/ES), and more.',
   },
+  {
+    date: '2026-12-7',
+    emoji: '💡'
+    tag: 'idea',
+    title: 'Improving game section',
+    text: 'Enhancing playground, adding more cool games, improving UX',
+  },
 ]
 
 // 🔽 Ordenamos de la más nueva a la más vieja, UNA sola vez, afuera del componente.
