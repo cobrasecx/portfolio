@@ -80,7 +80,8 @@
     "tags": {
       "achievement": "Achievement",
       "project": "Project",
-      "idea": "Idea"
+      "idea": "Idea",
+      "program": "Program"
     }
   },
   "writeups": {
