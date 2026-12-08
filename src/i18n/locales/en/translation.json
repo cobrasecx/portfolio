@@ -81,7 +81,8 @@
       "achievement": "Achievement",
       "project": "Project",
       "idea": "Idea",
-      "program": "Program"
+      "program": "Program",
+      "study": "Study"
     }
   },
   "writeups": {
