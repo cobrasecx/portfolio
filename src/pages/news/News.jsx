@@ -22,6 +22,13 @@ const NEWS = [
     title: 'Improving game section',
     text: 'Enhancing playground, adding more cool games, improving UX',
   },
+  {
+    date: '2026-12-08',
+    emoji: '🔨',
+    tag: 'program',
+    title: 'Participating in VDP Program',
+    text: 'Gaining real experience in https://vdp.decathlon.net/p/Policy',
+  },  
 ]
 
 // 🔽 Ordenamos de la más nueva a la más vieja, UNA sola vez, afuera del componente.
