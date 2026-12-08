@@ -16,38 +16,39 @@ export const Projects = () => {
   }, [])
 
   const filtered = useMemo(() => {
-  const term = searchTerm.trim().toLowerCase()
+    const term = searchTerm.trim().toLowerCase()
 
-  return ALL_PROJECTS.filter((p) => {
-    // 1) Filtro por tecnología
-    const matchesTech = activeTech === 'all' || p.tech.includes(activeTech)
-    if (!matchesTech) return false
+    return ALL_PROJECTS.filter((p) => {
+      // 1) Filtro por tecnología
+      const matchesTech = activeTech === 'all' || p.tech.includes(activeTech)
+      if (!matchesTech) return false
 
-    // 2) Si no hay texto, pasa
-    if (!term) return true
+      // 2) Si no hay texto, pasa
+      if (!term) return true
 
-    // 3) Filtro por texto: busca en título, descripción y techs
-    const haystack = `${p.title} ${p.description} ${p.tech.join(' ')}`.toLowerCase()
-    return haystack.includes(term)
-  })
-}, [activeTech, searchTerm])
+      // 3) Filtro por texto: busca en título, descripción y techs
+      const haystack =
+        `${p.title} ${p.description} ${p.tech.join(' ')}`.toLowerCase()
+      return haystack.includes(term)
+    })
+  }, [activeTech, searchTerm])
 
   return (
     <div className="container section-spacing">
       <h1 className="text-center">{t('projects.title')}</h1>
       <p className="text-center">{t('projects.intro')}</p>
-      
+
       {/* Barra de búsqueda */}
       <div className="d-flex justify-content-center mb-3">
-  <input
-    type="search"
-    className="form-control projects__search"
-    placeholder={t('projects.searchPlaceholder')}
-    value={searchTerm}
-    onChange={(e) => setSearchTerm(e.target.value)}
-    aria-label={t('projects.searchLabel')}
-  />
-</div>
+        <input
+          type="search"
+          className="form-control projects__search"
+          placeholder={t('projects.searchPlaceholder')}
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          aria-label={t('projects.searchLabel')}
+        />
+      </div>
 
       {/* Filtros */}
       <div className="d-flex flex-wrap justify-content-center gap-2 my-4">
@@ -63,8 +64,11 @@ export const Projects = () => {
       </div>
       {/* Contador de resultados */}
       <p className="text-center text-muted small">
-  {t('projects.showing', { count: filtered.length, total: ALL_PROJECTS.length })}
-</p>
+        {t('projects.showing', {
+          count: filtered.length,
+          total: ALL_PROJECTS.length,
+        })}
+      </p>
 
       {/* Grid de proyectos */}
       <div className="row g-4">
