@@ -29,7 +29,7 @@ export const Games = () => {
 
   return (
     <section className="games">
-      <h1 className="games__title">{t('nav.games')}</h1>
+      <h1 className="games__title">{t('games.title')}</h1>
 
       <select
         className="games__dropdown"
