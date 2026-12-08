@@ -13,14 +13,14 @@ const NEWS = [
     emoji: '🚀',
     tag: 'project',
     title: 'Modernizing this portfolio',
-    text: 'Migrated deployment to GitHub Actions and keep shipping improvements: dark mode, i18n (EN/ES), and more.'
+    text: 'Migrated deployment to GitHub Actions and keep shipping improvements: dark mode, i18n (EN/ES), and more.',
   },
   {
     date: '2026-12-07',
     emoji: '💡',
     tag: 'idea',
     title: 'Improving game section',
-    text: 'Enhancing playground, adding more cool games, improving UX'
+    text: 'Enhancing playground, adding more cool games, improving UX',
   },
 ]
 
