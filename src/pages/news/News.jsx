@@ -28,7 +28,14 @@ const NEWS = [
     tag: 'program',
     title: 'Participating in VDP Program',
     text: 'Gaining real experience in https://vdp.decathlon.net/p/Policy',
-  },  
+  },
+  {
+    date: '2026-12-05',
+    emoji: '📚',
+    tag: 'study',
+    title: 'Learning OAuth Grand Types in PortSwigger',
+    text: 'Adding habilities in https://portswigger.net/web-security/oauth/grant-types',
+  },
 ]
 
 // 🔽 Ordenamos de la más nueva a la más vieja, UNA sola vez, afuera del componente.
