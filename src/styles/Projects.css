@@ -12,3 +12,7 @@
   object-fit: cover;
   background: #222;
 }
+
+.projects__search {
+  max-width: 400px;
+}
