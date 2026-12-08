@@ -29,7 +29,10 @@
   "projects": {
     "title": "Projects",
     "intro": "A selection of things I've built.",
-    "all": "All"
+    "all": "All",
+    "searchPlaceholder": "Search projects...",
+"searchLabel": "Search projects",
+"showing": "Showing {{count}} of {{total}} projects"
   },
   "about": {
     "title": "About:",

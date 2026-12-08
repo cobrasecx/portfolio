@@ -29,7 +29,10 @@
   "projects": {
     "title": "Proyectos",
     "intro": "Una selección de las cosas que he hecho.",
-    "all": "Todo"
+    "all": "Todo",
+    "searchPlaceholder": "Buscar proyectos...",
+"searchLabel": "Buscar proyectos",
+"showing": "Mostrando {{count}} de {{total}} proyectos"
   },
   "about": {
     "title": "Sobre mí:",
