@@ -127,7 +127,7 @@
     "notFound": "Article not found."
   },
   "games": {
-	  "title": "Playground 🏆",
+    "title": "Playground 🏆",
     "list": {
       "tictactoe": "Tic-Tac-Toe",
       "flappy": "Flappy Snitch",
