@@ -27,7 +27,7 @@
     }
   },
   "projects": {
-    "title": "Projects",
+    "title": "Projects 🌟",
     "intro": "A selection of things I've built.",
     "all": "All",
     "searchPlaceholder": "Search projects...",
@@ -35,7 +35,7 @@
     "showing": "Showing {{count}} of {{total}} projects"
   },
   "about": {
-    "title": "About:",
+    "title": "About 👤",
     "photoAlt": "Photo of Alberto Ayza",
     "groups": {
       "security": "Security",
@@ -47,7 +47,7 @@
     "paragraph3": "I'm also a freelancer and entrepreneur, and I'm currently studying Web3. If you want to talk about web development, security or a project, reach out through the Contact section."
   },
   "contact": {
-    "title": "Contact:",
+    "title": "Contact 📩",
     "intro": "Want to write to me? Open the form and tell me 👇",
     "openForm": "Contact",
     "modalLabel": "Contact form",
@@ -68,7 +68,7 @@
     }
   },
   "certifications": {
-    "title": "Certifications",
+    "title": "Certifications 📜",
     "categories": {
       "cybersecurity": "Cybersecurity",
       "webDev": "Web development"
@@ -127,6 +127,7 @@
     "notFound": "Article not found."
   },
   "games": {
+	  "title": "Playground 🏆",
     "list": {
       "tictactoe": "Tic-Tac-Toe",
       "flappy": "Flappy Snitch",
