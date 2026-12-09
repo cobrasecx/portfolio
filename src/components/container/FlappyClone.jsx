@@ -64,40 +64,41 @@ export const FlappyClone = () => {
     }
     return audioCtxRef.current
   }
-  
+
   // Iniciar música de fondo
   function startBackgroundMusic() {
-  const ctx = audioCtxRef.current
-  if (!ctx || bgmSourceRef.current) return // Si ya está sonando, no hacemos nada
+    const ctx = audioCtxRef.current
+    if (!ctx || bgmSourceRef.current) return // Si ya está sonando, no hacemos nada
 
-  const duration = 4 // segundos de melodía antes de repetir
-  const sampleRate = ctx.sampleRate
-  const buffer = ctx.createBuffer(1, sampleRate * duration, sampleRate)
-  const data = buffer.getChannelData(0)
+    const duration = 4 // segundos de melodía antes de repetir
+    const sampleRate = ctx.sampleRate
+    const buffer = ctx.createBuffer(1, sampleRate * duration, sampleRate)
+    const data = buffer.getChannelData(0)
 
-  // Melodía simple en frecuencias (Do, Mi, Sol, etc.)
-  const notes = [261.63, 329.63, 392.00, 329.63, 261.63, 392.00, 523.25, 392.00]
-  const noteDuration = duration / notes.length // duración de cada nota en segundos
-  const samplesPerNote = Math.floor(sampleRate * noteDuration)
+    // Melodía simple en frecuencias (Do, Mi, Sol, etc.)
+    const notes = [261.63, 329.63, 392.0, 329.63, 261.63, 392.0, 523.25, 392.0]
+    const noteDuration = duration / notes.length // duración de cada nota en segundos
+    const samplesPerNote = Math.floor(sampleRate * noteDuration)
 
-  for (let i = 0; i < data.length; i++) {
-    const noteIndex = Math.floor(i / samplesPerNote)
-    if (noteIndex >= notes.length) break
-    const freq = notes[noteIndex]
-    // Genera una onda senoidal suave para cada nota
-    data[i] = Math.sin((2 * Math.PI * freq * i) / sampleRate) * 0.1 // 0.1 = volumen bajo
+    for (let i = 0; i < data.length; i++) {
+      const noteIndex = Math.floor(i / samplesPerNote)
+      if (noteIndex >= notes.length) break
+      const freq = notes[noteIndex]
+      // Genera una onda senoidal suave para cada nota
+      data[i] = Math.sin((2 * Math.PI * freq * i) / sampleRate) * 0.1 // 0.1 = volumen bajo
+    }
+
+    const source = ctx.createBufferSource()
+    source.buffer = buffer
+    source.loop = true // 🔑 Bucle infinito sin cortes
+    source.connect(ctx.destination)
+    source.start()
+    bgmSourceRef.current = source
   }
 
-  const source = ctx.createBufferSource()
-  source.buffer = buffer
-  source.loop = true // 🔑 Bucle infinito sin cortes
-  source.connect(ctx.destination)
-  source.start()
-  bgmSourceRef.current = source
-}
-
   /* Funciones de sintetización de sonido (con osciladores) */
-  function playJumpSound() { // aleteo
+  function playJumpSound() {
+    // aleteo
     const ctx = audioCtxRef.current
     if (!ctx) return
     const osc = ctx.createOscillator()
@@ -113,7 +114,8 @@ export const FlappyClone = () => {
     osc.stop(ctx.currentTime + 0.08)
   }
 
-  function playHitSound() { // golpe
+  function playHitSound() {
+    // golpe
     const ctx = audioCtxRef.current
     if (!ctx) return
     const osc = ctx.createOscillator()
@@ -134,8 +136,8 @@ export const FlappyClone = () => {
     initAudio()
     if (status === 'ready') {
       startBackgroundMusic()
-       setStatus('playing')
-      }
+      setStatus('playing')
+    }
     playJumpSound()
     birdVelocity.current = JUMP_FORCE
   }
@@ -213,11 +215,11 @@ export const FlappyClone = () => {
       if (hitFloorOrCeiling || hitPipe) {
         playHitSound()
         setStatus('gameover')
-        bgmSourceRef.current.stop()       
+        bgmSourceRef.current.stop()
         bgmSourceRef.current = null
-        
+
         return // no seguimos dibujando este frame, ya terminó
-      }   
+      }
 
       draw(ctx)
       animationFrameId.current = requestAnimationFrame(update)
