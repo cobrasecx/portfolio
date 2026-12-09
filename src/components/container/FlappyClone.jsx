@@ -24,6 +24,7 @@ export const FlappyClone = () => {
   const canvasRef = useRef(null)
   const wingImageRef = useRef(null) //useRef para alas por SVG
   const audioCtxRef = useRef(null)
+  const bgmSourceRef = useRef(null)
 
   // --- Por qué useRef y no useState para la física del juego ---
   // El juego corre a ~60 fotogramas por segundo. Si guardáramos la posición
@@ -51,6 +52,7 @@ export const FlappyClone = () => {
   const [score, setScore] = useState(0)
   const [status, setStatus] = useState('ready') // 'ready' | 'playing' | 'gameover'
 
+  // Iniciar contexto de audio para los efectos de sonido
   function initAudio() {
     if (!audioCtxRef.current) {
       audioCtxRef.current = new (
@@ -62,9 +64,40 @@ export const FlappyClone = () => {
     }
     return audioCtxRef.current
   }
+  
+  // Iniciar música de fondo
+  function startBackgroundMusic() {
+  const ctx = audioCtxRef.current
+  if (!ctx || bgmSourceRef.current) return // Si ya está sonando, no hacemos nada
+
+  const duration = 4 // segundos de melodía antes de repetir
+  const sampleRate = ctx.sampleRate
+  const buffer = ctx.createBuffer(1, sampleRate * duration, sampleRate)
+  const data = buffer.getChannelData(0)
+
+  // Melodía simple en frecuencias (Do, Mi, Sol, etc.)
+  const notes = [261.63, 329.63, 392.00, 329.63, 261.63, 392.00, 523.25, 392.00]
+  const noteDuration = duration / notes.length // duración de cada nota en segundos
+  const samplesPerNote = Math.floor(sampleRate * noteDuration)
+
+  for (let i = 0; i < data.length; i++) {
+    const noteIndex = Math.floor(i / samplesPerNote)
+    if (noteIndex >= notes.length) break
+    const freq = notes[noteIndex]
+    // Genera una onda senoidal suave para cada nota
+    data[i] = Math.sin((2 * Math.PI * freq * i) / sampleRate) * 0.1 // 0.1 = volumen bajo
+  }
+
+  const source = ctx.createBufferSource()
+  source.buffer = buffer
+  source.loop = true // 🔑 Bucle infinito sin cortes
+  source.connect(ctx.destination)
+  source.start()
+  bgmSourceRef.current = source
+}
 
   /* Funciones de sintetización de sonido (con osciladores) */
-  function playJumpSound() {
+  function playJumpSound() { // aleteo
     const ctx = audioCtxRef.current
     if (!ctx) return
     const osc = ctx.createOscillator()
@@ -80,7 +113,7 @@ export const FlappyClone = () => {
     osc.stop(ctx.currentTime + 0.08)
   }
 
-  function playHitSound() {
+  function playHitSound() { // golpe
     const ctx = audioCtxRef.current
     if (!ctx) return
     const osc = ctx.createOscillator()
@@ -97,10 +130,13 @@ export const FlappyClone = () => {
   }
   // Hace que el pájaro "salte": le da un impulso negativo en Y
   function flap() {
-    initAudio()
-    playJumpSound()
     if (status === 'gameover') return
-    if (status === 'ready') setStatus('playing')
+    initAudio()
+    if (status === 'ready') {
+      startBackgroundMusic()
+       setStatus('playing')
+      }
+    playJumpSound()
     birdVelocity.current = JUMP_FORCE
   }
 
@@ -177,8 +213,11 @@ export const FlappyClone = () => {
       if (hitFloorOrCeiling || hitPipe) {
         playHitSound()
         setStatus('gameover')
+        bgmSourceRef.current.stop()       
+        bgmSourceRef.current = null
+        
         return // no seguimos dibujando este frame, ya terminó
-      }
+      }   
 
       draw(ctx)
       animationFrameId.current = requestAnimationFrame(update)
