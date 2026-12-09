@@ -102,7 +102,8 @@ export const Projects = () => {
                     rel="noopener noreferrer"
                     className="btn btn-sm btn-primary"
                   >
-                    {t('home.carousel.viewProject')}
+                    {/*t('home.carousel.viewProject')*/}
+                    <i className="bi bi-box-arrow-right"></i>
                   </a>
                   {project.repoUrl && (
                     <a
@@ -111,7 +112,8 @@ export const Projects = () => {
                       rel="noopener noreferrer"
                       className="btn btn-sm btn-outline-light"
                     >
-                      {t('home.carousel.viewCode')}
+                      {/*t('home.carousel.viewCode')*/}
+                      <i className="bi bi-code-square"></i>
                     </a>
                   )}
                 </div>
