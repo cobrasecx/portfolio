@@ -38,16 +38,19 @@
   margin-bottom: 1rem;
 }
 
-[data-bs-theme="light"] .projects-carousel__desc {
+[data-bs-theme='light'] .projects-carousel__desc {
   color: #212529;
 }
 
-[data-bs-theme="light"] .projects-carousel .carousel-indicators [data-bs-target] {
+[data-bs-theme='light']
+  .projects-carousel
+  .carousel-indicators
+  [data-bs-target] {
   background-color: #6c757d; /* gris oscuro, visible sobre blanco */
   opacity: 1; /* 🔑 quita la transparencia por defecto */
 }
 
-[data-bs-theme="light"] .projects-carousel .carousel-indicators .active {
+[data-bs-theme='light'] .projects-carousel .carousel-indicators .active {
   background-color: #212529; /* negro para el activo, más contraste */
   opacity: 1;
 }
