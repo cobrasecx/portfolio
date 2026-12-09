@@ -23,6 +23,7 @@ export const FlappyClone = () => {
   // Referencia al elemento <canvas> del DOM, para poder dibujar sobre él
   const canvasRef = useRef(null)
   const wingImageRef = useRef(null) //useRef para alas por SVG
+  const audioCtxRef = useRef(null)
 
   // --- Por qué useRef y no useState para la física del juego ---
   // El juego corre a ~60 fotogramas por segundo. Si guardáramos la posición
@@ -50,8 +51,53 @@ export const FlappyClone = () => {
   const [score, setScore] = useState(0)
   const [status, setStatus] = useState('ready') // 'ready' | 'playing' | 'gameover'
 
+
+  function initAudio() {
+  if (!audioCtxRef.current) {
+    audioCtxRef.current = new (window.AudioContext || window.webkitAudioContext)()
+  }
+  if (audioCtxRef.current.state === 'suspended') {
+    audioCtxRef.current.resume()
+  }
+  return audioCtxRef.current
+}
+
+  /* Funciones de sintetización de sonido (con osciladores) */
+  function playJumpSound() {
+  const ctx = audioCtxRef.current
+  if (!ctx) return
+  const osc = ctx.createOscillator()
+  const gain = ctx.createGain()
+  osc.type = 'square'
+  osc.frequency.setValueAtTime(440, ctx.currentTime)
+  osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08)
+  gain.gain.setValueAtTime(0.15, ctx.currentTime)
+  gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.08)
+  osc.connect(gain)
+  gain.connect(ctx.destination)
+  osc.start()
+  osc.stop(ctx.currentTime + 0.08)
+}
+
+function playHitSound() {
+  const ctx = audioCtxRef.current
+  if (!ctx) return
+  const osc = ctx.createOscillator()
+  const gain = ctx.createGain()
+  osc.type = 'sawtooth'
+  osc.frequency.setValueAtTime(150, ctx.currentTime)
+  osc.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 0.15)
+  gain.gain.setValueAtTime(0.3, ctx.currentTime)
+  gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.15)
+  osc.connect(gain)
+  gain.connect(ctx.destination)
+  osc.start()
+  osc.stop(ctx.currentTime + 0.15)
+}
   // Hace que el pájaro "salte": le da un impulso negativo en Y
   function flap() {
+	initAudio()
+	playJumpSound()
     if (status === 'gameover') return
     if (status === 'ready') setStatus('playing')
     birdVelocity.current = JUMP_FORCE
@@ -128,6 +174,7 @@ export const FlappyClone = () => {
       })
 
       if (hitFloorOrCeiling || hitPipe) {
+		playHitSound()
         setStatus('gameover')
         return // no seguimos dibujando este frame, ya terminó
       }
