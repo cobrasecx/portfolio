@@ -4,7 +4,6 @@ import { Chess as ChessEngine } from 'chess.js'
 import { ChessPiece } from '../pure/ChessPiece'
 import '../../styles/Chess.css'
 
-
 const PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 }
 const DIFFICULTY_DEPTH = { easy: 1, medium: 2, hard: 3 }
 
@@ -263,7 +262,6 @@ export const Chess = () => {
             const isSelected = selectedSquare === square
             const isLegalTarget = legalTargets.includes(square)
             const isCheckedKing = checkedKingSquare === square
-            
 
             let bg = isLight ? '#f0d9b5' : '#b58863'
             if (isSelected) bg = '#6c9bd2'
@@ -278,9 +276,7 @@ export const Chess = () => {
                 style={{ backgroundColor: bg }}
               >
                 {piece && <ChessPiece type={piece.type} color={piece.color} />}
-                {isLegalTarget && !piece && (
-                  <span className="chess__dot" />
-                )}
+                {isLegalTarget && !piece && <span className="chess__dot" />}
               </div>
             )
           }),
