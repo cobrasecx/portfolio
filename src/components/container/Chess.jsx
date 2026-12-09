@@ -1,12 +1,9 @@
 import { useState, useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Chess as ChessEngine } from 'chess.js'
+import { ChessPiece } from '../pure/ChessPiece'
 import '../../styles/Chess.css'
 
-const PIECE_SYMBOLS = {
-  w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
-  b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' },
-}
 
 const PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 }
 const DIFFICULTY_DEPTH = { easy: 1, medium: 2, hard: 3 }
@@ -266,9 +263,7 @@ export const Chess = () => {
             const isSelected = selectedSquare === square
             const isLegalTarget = legalTargets.includes(square)
             const isCheckedKing = checkedKingSquare === square
-            const pieceSymbol = piece
-              ? PIECE_SYMBOLS[piece.color][piece.type]
-              : ''
+            
 
             let bg = isLight ? '#f0d9b5' : '#b58863'
             if (isSelected) bg = '#6c9bd2'
@@ -282,8 +277,8 @@ export const Chess = () => {
                 className={`chess__square${isLegalTarget ? ' chess__square--target' : ''}`}
                 style={{ backgroundColor: bg }}
               >
-                {pieceSymbol}
-                {isLegalTarget && !pieceSymbol && (
+                {piece && <ChessPiece type={piece.type} color={piece.color} />}
+                {isLegalTarget && !piece && (
                   <span className="chess__dot" />
                 )}
               </div>
