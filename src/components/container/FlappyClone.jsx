@@ -18,22 +18,14 @@ const PIPE_GAP = 130 // espacio vertical libre entre el caño de arriba y el de 
 const PIPE_SPEED = 2.5
 const PIPE_SPAWN_FRAMES = 110 // cada cuántos "frames" aparece un caño nuevo
 
+// Función principal del Componente --> Componente tipo Función
 export const FlappyClone = () => {
   const { t } = useTranslation()
-
-  // Referencia al elemento <canvas> del DOM, para poder dibujar sobre él
-  const canvasRef = useRef(null)
+  const canvasRef = useRef(null) // Referencia al elemento <canvas> del DOM, para poder dibujar sobre él
   const wingImageRef = useRef(null) //useRef para alas por SVG
   const { initAudio, playJumpSound, playHitSound, getAudioContext } = useAudio()
   const bgmSourceRef = useRef(null)
-
-  // --- Por qué useRef y no useState para la física del juego ---
-  // El juego corre a ~60 fotogramas por segundo. Si guardáramos la posición
-  // del pájaro con useState, cada frame dispararía un re-render de React.
-  // Usando useRef, mutamos estos valores directamente sin pedirle nada a
-  // React en cada frame: solo actualizamos el estado real de React (los
-  // "status" de abajo) cuando algo que el usuario necesita VER cambia
-  // (el puntaje, o que el juego terminó).
+  const particlesRef = useRef([]) // array de { x, y, vx, vy, life }
   const birdY = useRef(CANVAS_HEIGHT / 2)
   const birdVelocity = useRef(0)
   const pipes = useRef([]) // array de { x, gapY }
@@ -52,58 +44,6 @@ export const FlappyClone = () => {
   // (el mensaje de "Game Over", el puntaje en pantalla, etc.)
   const [score, setScore] = useState(0)
   const [status, setStatus] = useState('ready') // 'ready' | 'playing' | 'gameover'
-
-  // Iniciar música de fondo
-  function startBackgroundMusic() {
-    const ctx = getAudioContext()
-    if (!ctx || bgmSourceRef.current) return // Si ya está sonando, no hacemos nada
-
-    const duration = 4 // segundos de melodía antes de repetir
-    const sampleRate = ctx.sampleRate
-    const buffer = ctx.createBuffer(1, sampleRate * duration, sampleRate)
-    const data = buffer.getChannelData(0)
-
-    // Melodía simple en frecuencias (Do, Mi, Sol, etc.)
-    const notes = [261.63, 329.63, 392.0, 329.63, 261.63, 392.0, 523.25, 392.0]
-    const noteDuration = duration / notes.length // duración de cada nota en segundos
-    const samplesPerNote = Math.floor(sampleRate * noteDuration)
-
-    for (let i = 0; i < data.length; i++) {
-      const noteIndex = Math.floor(i / samplesPerNote)
-      if (noteIndex >= notes.length) break
-      const freq = notes[noteIndex]
-      // Genera una onda senoidal suave para cada nota
-      data[i] = Math.sin((2 * Math.PI * freq * i) / sampleRate) * 0.1 // 0.1 = volumen bajo
-    }
-
-    const source = ctx.createBufferSource()
-    source.buffer = buffer
-    source.loop = true // 🔑 Bucle infinito sin cortes
-    source.connect(ctx.destination)
-    source.start()
-    bgmSourceRef.current = source
-  }
-
-  // Hace que el pájaro "salte": le da un impulso negativo en Y
-  function flap() {
-    if (status === 'gameover') return
-    initAudio()
-    if (status === 'ready') {
-      startBackgroundMusic()
-      setStatus('playing')
-    }
-    playJumpSound()
-    birdVelocity.current = JUMP_FORCE
-  }
-
-  function resetGame() {
-    birdY.current = CANVAS_HEIGHT / 2
-    birdVelocity.current = 0
-    pipes.current = []
-    frameCount.current = 0
-    setScore(0)
-    setStatus('ready')
-  }
 
   // cargar la imagen del snitch
   useEffect(() => {
@@ -231,6 +171,26 @@ export const FlappyClone = () => {
 
       // --- Snitch dorada ---
       drawSnitch(ctx, BIRD_X, birdY.current, BIRD_RADIUS, frameCount.current)
+      // --- Partículas doradas (chispas al saltar) ---
+      particlesRef.current = particlesRef.current
+        .map((p) => ({
+          ...p,
+          x: p.x + p.vx,
+          y: p.y + p.vy,
+          vy: p.vy + 0.1, // gravedad suave sobre las partículas
+          life: p.life - 0.03, // se desvanecen en ~33 frames (~0.55s)
+        }))
+        .filter((p) => p.life > 0)
+
+      particlesRef.current.forEach((p) => {
+        ctx.save()
+        ctx.globalAlpha = p.life // transparencia proporcional a la vida
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
+        ctx.fillStyle = '#ffd700' // dorado, en línea con la snitch
+        ctx.fill()
+        ctx.restore()
+      })
     }
 
     // 🟩 Tubo con degradado cilíndrico, brillo y boca oscura
@@ -331,6 +291,7 @@ export const FlappyClone = () => {
     return () => cancelAnimationFrame(animationFrameId.current)
   }, [status, playHitSound])
 
+  // controlar el mejor resultado
   useEffect(() => {
     if (status === 'gameover' && score > bestScore) {
       setBestScore(score)
@@ -341,6 +302,78 @@ export const FlappyClone = () => {
       }
     }
   }, [status, score, bestScore])
+
+  // Iniciar música de fondo
+  function startBackgroundMusic() {
+    const ctx = getAudioContext()
+    if (!ctx || bgmSourceRef.current) return // Si ya está sonando, no hacemos nada
+
+    const duration = 4 // segundos de melodía antes de repetir
+    const sampleRate = ctx.sampleRate
+    const buffer = ctx.createBuffer(1, sampleRate * duration, sampleRate)
+    const data = buffer.getChannelData(0)
+
+    // Melodía simple en frecuencias (Do, Mi, Sol, etc.)
+    const notes = [261.63, 329.63, 392.0, 329.63, 261.63, 392.0, 523.25, 392.0]
+    const noteDuration = duration / notes.length // duración de cada nota en segundos
+    const samplesPerNote = Math.floor(sampleRate * noteDuration)
+
+    for (let i = 0; i < data.length; i++) {
+      const noteIndex = Math.floor(i / samplesPerNote)
+      if (noteIndex >= notes.length) break
+      const freq = notes[noteIndex]
+      // Genera una onda senoidal suave para cada nota
+      data[i] = Math.sin((2 * Math.PI * freq * i) / sampleRate) * 0.1 // 0.1 = volumen bajo
+    }
+
+    const source = ctx.createBufferSource()
+    source.buffer = buffer
+    source.loop = true // 🔑 Bucle infinito sin cortes
+    source.connect(ctx.destination)
+    source.start()
+    bgmSourceRef.current = source
+  }
+
+  // Genera partículas doradas en la posición del pájaro al saltar
+  function spawnParticles() {
+    const count = 8 // cuántas partículas por salto
+    const newParticles = []
+    for (let i = 0; i < count; i++) {
+      newParticles.push({
+        x: BIRD_X,
+        y: birdY.current,
+        // Velocidad: hacia abajo-izquierda (el pájaro "empuja" hacia abajo)
+        vx: -Math.random() * 2 - 1, // entre -3 y -1
+        vy: Math.random() * 1.5 + 0.5, // entre 0.5 y 2
+        life: 1, // 1 = recién nacida, 0 = muerta
+        size: Math.random() * 2 + 1.5, // radio entre 1.5 y 3.5
+      })
+    }
+    particlesRef.current.push(...newParticles)
+  }
+
+  // Hace que el pájaro "salte": le da un impulso negativo en Y
+  function flap() {
+    if (status === 'gameover') return
+    initAudio()
+    if (status === 'ready') {
+      startBackgroundMusic()
+      setStatus('playing')
+    }
+    playJumpSound()
+    spawnParticles()
+    birdVelocity.current = JUMP_FORCE
+  }
+
+  function resetGame() {
+    birdY.current = CANVAS_HEIGHT / 2
+    birdVelocity.current = 0
+    pipes.current = []
+    particlesRef.current = []
+    frameCount.current = 0
+    setScore(0)
+    setStatus('ready')
+  }
 
   return (
     <div className="flappy">
