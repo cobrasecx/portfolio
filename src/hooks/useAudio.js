@@ -1,7 +1,7 @@
 // useAudio.js — hook reutilizable para efectos de sonido con Web Audio API
 // Encapsula el AudioContext y expone funciones para reproducir tonos sintetizados.
 // No usa archivos externos: todo se genera con osciladores, así que es ligero.
-import { useRef } from 'react'
+import { useRef, useCallback } from 'react'
 
 export function useAudio() {
   const audioCtxRef = useRef(null)
@@ -9,7 +9,7 @@ export function useAudio() {
   // Crea el AudioContext si no existe, y lo reanuda si está suspendido.
   // Debe llamarse SIEMPRE dentro de un evento del usuario (click, tecla),
   // porque los navegadores bloquean el audio hasta la primera interacción.
-  function initAudio() {
+  const initAudio = useCallback(() => {
     if (!audioCtxRef.current) {
       audioCtxRef.current = new (
         window.AudioContext || window.webkitAudioContext
@@ -19,14 +19,14 @@ export function useAudio() {
       audioCtxRef.current.resume()
     }
     return audioCtxRef.current
-  }
+  }, [])
 
   // Función genérica: sintetiza un tono con un oscilador.
   // - type: 'sine' | 'square' | 'sawtooth' | 'triangle'
   // - freqStart / freqEnd: frecuencia inicial y final (barrido exponencial)
   // - duration: duración en segundos
   // - volume: volumen pico (0 a 1)
-  function playTone({ type, freqStart, freqEnd, duration, volume }) {
+  const playTone = useCallback(({ type, freqStart, freqEnd, duration, volume }) => {
     const ctx = audioCtxRef.current
     if (!ctx) return
 
@@ -47,11 +47,11 @@ export function useAudio() {
     gain.connect(ctx.destination)
     osc.start()
     osc.stop(ctx.currentTime + duration)
-  }
+  }, [])
 
   // Sonidos específicos, construidos sobre playTone.
   // Añadir un sonido nuevo es una línea más.
-  function playJumpSound() {
+  const playJumpSound = useCallback(() => {
     playTone({
       type: 'square',
       freqStart: 440,
@@ -59,9 +59,9 @@ export function useAudio() {
       duration: 0.08,
       volume: 0.15,
     })
-  }
+  }, [playTone])
 
-  function playHitSound() {
+  const playHitSound = useCallback(() => {
     playTone({
       type: 'sawtooth',
       freqStart: 150,
@@ -69,11 +69,11 @@ export function useAudio() {
       duration: 0.15,
       volume: 0.3,
     })
-  }
+  }, [playTone])
   
-  function getAudioContext() {
+  const getAudioContext = useCallback(() => {
   return initAudio()
-}
+}, [initAudio])
 
   return { initAudio, playTone, playJumpSound, playHitSound, getAudioContext }
 }
