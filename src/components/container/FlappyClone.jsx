@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import '../../styles/FlappyClone.css'
 import wingUrl from '../../assets/wing.svg'
+import { useAudio } from '../../hooks/useAudio'
 
 // --- Constantes de configuración del juego ---
 // Tenerlas acá arriba facilita ajustar la dificultad sin buscar números
@@ -23,7 +24,7 @@ export const FlappyClone = () => {
   // Referencia al elemento <canvas> del DOM, para poder dibujar sobre él
   const canvasRef = useRef(null)
   const wingImageRef = useRef(null) //useRef para alas por SVG
-  const audioCtxRef = useRef(null)
+  const { initAudio, playJumpSound, playHitSound, getAudioContext } = useAudio()
   const bgmSourceRef = useRef(null)
 
   // --- Por qué useRef y no useState para la física del juego ---
@@ -52,22 +53,10 @@ export const FlappyClone = () => {
   const [score, setScore] = useState(0)
   const [status, setStatus] = useState('ready') // 'ready' | 'playing' | 'gameover'
 
-  // Iniciar contexto de audio para los efectos de sonido
-  function initAudio() {
-    if (!audioCtxRef.current) {
-      audioCtxRef.current = new (
-        window.AudioContext || window.webkitAudioContext
-      )()
-    }
-    if (audioCtxRef.current.state === 'suspended') {
-      audioCtxRef.current.resume()
-    }
-    return audioCtxRef.current
-  }
 
   // Iniciar música de fondo
   function startBackgroundMusic() {
-    const ctx = audioCtxRef.current
+    const ctx = getAudioContext()
     if (!ctx || bgmSourceRef.current) return // Si ya está sonando, no hacemos nada
 
     const duration = 4 // segundos de melodía antes de repetir
@@ -96,40 +85,7 @@ export const FlappyClone = () => {
     bgmSourceRef.current = source
   }
 
-  /* Funciones de sintetización de sonido (con osciladores) */
-  function playJumpSound() {
-    // aleteo
-    const ctx = audioCtxRef.current
-    if (!ctx) return
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.type = 'square'
-    osc.frequency.setValueAtTime(440, ctx.currentTime)
-    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08)
-    gain.gain.setValueAtTime(0.15, ctx.currentTime)
-    gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.08)
-    osc.connect(gain)
-    gain.connect(ctx.destination)
-    osc.start()
-    osc.stop(ctx.currentTime + 0.08)
-  }
 
-  function playHitSound() {
-    // golpe
-    const ctx = audioCtxRef.current
-    if (!ctx) return
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.type = 'sawtooth'
-    osc.frequency.setValueAtTime(150, ctx.currentTime)
-    osc.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 0.15)
-    gain.gain.setValueAtTime(0.3, ctx.currentTime)
-    gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.15)
-    osc.connect(gain)
-    gain.connect(ctx.destination)
-    osc.start()
-    osc.stop(ctx.currentTime + 0.15)
-  }
   // Hace que el pájaro "salte": le da un impulso negativo en Y
   function flap() {
     if (status === 'gameover') return
