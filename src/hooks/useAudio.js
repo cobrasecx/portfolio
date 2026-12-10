@@ -26,28 +26,31 @@ export function useAudio() {
   // - freqStart / freqEnd: frecuencia inicial y final (barrido exponencial)
   // - duration: duración en segundos
   // - volume: volumen pico (0 a 1)
-  const playTone = useCallback(({ type, freqStart, freqEnd, duration, volume }) => {
-    const ctx = audioCtxRef.current
-    if (!ctx) return
+  const playTone = useCallback(
+    ({ type, freqStart, freqEnd, duration, volume }) => {
+      const ctx = audioCtxRef.current
+      if (!ctx) return
 
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
 
-    osc.type = type
-    osc.frequency.setValueAtTime(freqStart, ctx.currentTime)
-    osc.frequency.exponentialRampToValueAtTime(
-      freqEnd,
-      ctx.currentTime + duration,
-    )
+      osc.type = type
+      osc.frequency.setValueAtTime(freqStart, ctx.currentTime)
+      osc.frequency.exponentialRampToValueAtTime(
+        freqEnd,
+        ctx.currentTime + duration,
+      )
 
-    gain.gain.setValueAtTime(volume, ctx.currentTime)
-    gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + duration)
+      gain.gain.setValueAtTime(volume, ctx.currentTime)
+      gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + duration)
 
-    osc.connect(gain)
-    gain.connect(ctx.destination)
-    osc.start()
-    osc.stop(ctx.currentTime + duration)
-  }, [])
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start()
+      osc.stop(ctx.currentTime + duration)
+    },
+    [],
+  )
 
   // Sonidos específicos, construidos sobre playTone.
   // Añadir un sonido nuevo es una línea más.
@@ -70,10 +73,10 @@ export function useAudio() {
       volume: 0.3,
     })
   }, [playTone])
-  
+
   const getAudioContext = useCallback(() => {
-  return initAudio()
-}, [initAudio])
+    return initAudio()
+  }, [initAudio])
 
   return { initAudio, playTone, playJumpSound, playHitSound, getAudioContext }
 }

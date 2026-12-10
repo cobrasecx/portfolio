@@ -53,7 +53,6 @@ export const FlappyClone = () => {
   const [score, setScore] = useState(0)
   const [status, setStatus] = useState('ready') // 'ready' | 'playing' | 'gameover'
 
-
   // Iniciar música de fondo
   function startBackgroundMusic() {
     const ctx = getAudioContext()
@@ -84,7 +83,6 @@ export const FlappyClone = () => {
     source.start()
     bgmSourceRef.current = source
   }
-
 
   // Hace que el pájaro "salte": le da un impulso negativo en Y
   function flap() {
