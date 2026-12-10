@@ -30,10 +30,10 @@ export const FortuneCookie = () => {
     if (isCracked) return // ya está abierta, hay que pedir una nueva
 
     setFortuneIndices({
-  opener: Math.floor(Math.random() * openers.length),
-  middle: Math.floor(Math.random() * middles.length),
-  closer: Math.floor(Math.random() * closers.length),
-})
+      opener: Math.floor(Math.random() * openers.length),
+      middle: Math.floor(Math.random() * middles.length),
+      closer: Math.floor(Math.random() * closers.length),
+    })
     setLuckyNumbers(generateLuckyNumbers())
     setIsCracked(true)
   }
@@ -61,8 +61,10 @@ export const FortuneCookie = () => {
 
       {isCracked && (
         <div className="fortune__paper">
-          <p className="fortune__text">{fortuneIndices &&
-    `${openers[fortuneIndices.opener]}${middles[fortuneIndices.middle]}${closers[fortuneIndices.closer]}`}</p>
+          <p className="fortune__text">
+            {fortuneIndices &&
+              `${openers[fortuneIndices.opener]}${middles[fortuneIndices.middle]}${closers[fortuneIndices.closer]}`}
+          </p>
           <p className="fortune__lucky">
             {t('games.fortune.luckyNumbers')}: {luckyNumbers.join(' - ')}
           </p>
