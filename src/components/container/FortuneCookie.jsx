@@ -2,18 +2,6 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import '../../styles/FortuneCookie.css'
 
-// Elige un elemento al azar de un array
-function pickRandom(array) {
-  return array[Math.floor(Math.random() * array.length)]
-}
-
-// Combina un opener + middle + closer tomados de las 3 listas de i18n.
-// Con N openers, M middles y K closers, esto genera N*M*K frases
-// distintas posibles, sin tener que escribir cada una a mano
-function generateFortune(openers, middles, closers) {
-  return pickRandom(openers) + pickRandom(middles) + pickRandom(closers)
-}
-
 // Genera `count` números únicos entre 1 y max (el clásico "número de la
 // suerte" de la galleta real), ordenados de menor a mayor
 function generateLuckyNumbers(count = 6, max = 49) {
@@ -35,20 +23,24 @@ export const FortuneCookie = () => {
   const closers = t('games.fortune.closers', { returnObjects: true })
 
   const [isCracked, setIsCracked] = useState(false)
-  const [fortune, setFortune] = useState('')
+  const [fortuneIndices, setFortuneIndices] = useState(null)
   const [luckyNumbers, setLuckyNumbers] = useState([])
 
   function handleCrack() {
     if (isCracked) return // ya está abierta, hay que pedir una nueva
 
-    setFortune(generateFortune(openers, middles, closers))
+    setFortuneIndices({
+  opener: Math.floor(Math.random() * openers.length),
+  middle: Math.floor(Math.random() * middles.length),
+  closer: Math.floor(Math.random() * closers.length),
+})
     setLuckyNumbers(generateLuckyNumbers())
     setIsCracked(true)
   }
 
   function handleNewCookie() {
     setIsCracked(false)
-    setFortune('')
+    setFortuneIndices(null)
     setLuckyNumbers([])
   }
 
@@ -69,7 +61,8 @@ export const FortuneCookie = () => {
 
       {isCracked && (
         <div className="fortune__paper">
-          <p className="fortune__text">{fortune}</p>
+          <p className="fortune__text">{fortuneIndices &&
+    `${openers[fortuneIndices.opener]}${middles[fortuneIndices.middle]}${closers[fortuneIndices.closer]}`}</p>
           <p className="fortune__lucky">
             {t('games.fortune.luckyNumbers')}: {luckyNumbers.join(' - ')}
           </p>
