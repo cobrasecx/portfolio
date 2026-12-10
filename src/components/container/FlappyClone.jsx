@@ -331,7 +331,7 @@ export const FlappyClone = () => {
     // status cambia (por ejemplo, al llegar a 'gameover'), para no dejar
     // un requestAnimationFrame corriendo de fondo sin sentido
     return () => cancelAnimationFrame(animationFrameId.current)
-  }, [status])
+  }, [status, playHitSound])
 
   useEffect(() => {
     if (status === 'gameover' && score > bestScore) {
