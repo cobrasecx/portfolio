@@ -110,7 +110,7 @@ export const Projects = () => {
                       href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-sm btn-outline-light"
+                      className="btn btn-sm btn-outline-secondary projects__code-btn"
                     >
                       {/*t('home.carousel.viewCode')*/}
                       <i className="bi bi-code-square"></i>

@@ -16,3 +16,13 @@
 .projects__search {
   max-width: 400px;
 }
+
+.projects__code-btn {
+  color: var(--bs-body-color);
+  border-color: var(--bs-border-color);
+}
+
+.projects__code-btn:hover {
+  color: var(--bs-body-color);
+  background-color: var(--bs-secondary-bg);
+}
