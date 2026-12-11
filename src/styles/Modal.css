@@ -19,4 +19,6 @@
 
 .modal-div {
   position: relative;
+  /* 🔑 El safe area va en el contenedor de la tarjeta, no en el overlay */
+  padding-bottom: env(safe-area-inset-bottom, 0px); /* experimental */
 }
