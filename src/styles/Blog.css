@@ -3,7 +3,8 @@
   border: 4px solid #d4af37; /* dorado */
   border-radius: 1rem;
   overflow: hidden; /* recorta la imagen para que respete el redondeado */
-  background-color: #212529; /* mismo fondo oscuro fijo que usás en Contact */
+  background-color: var(--bs-secondary-bg); /* ✅ se adapta al tema */
+  color: var(--bs-body-color); /* ✅ se adapta al tema */
 }
 
 /* Imagen: mismo criterio que .about__photo (borde blanco grueso),
