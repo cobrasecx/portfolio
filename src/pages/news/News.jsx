@@ -55,7 +55,7 @@ export const News = () => {
         {sortedNews.map(({ date, emoji, tag, title, text, link }) => (
           // key único: combinamos fecha y título por si dos novedades comparten día
           <div className="col" key={`${date}-${title}`}>
-            <article className="card text-bg-dark border-secondary h-100">
+            <article className="card border-secondary h-100">
               <div className="card-body">
                 <div className="d-flex justify-content-between align-items-center mb-2">
                   <span className="badge text-bg-info">
