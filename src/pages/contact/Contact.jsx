@@ -102,7 +102,7 @@ export const Contact = () => {
         onClick={() => setFormOpen(true)}
       >
         {/*t('contact.openForm')*/}
-        <i className="bi bi-envelope-open-heart-fill"></i>
+        <i className="bi bi-envelope-plus-fill"></i>
       </button>
 
       {/* 🆕 El Modal solo se monta cuando formOpen es true */}
