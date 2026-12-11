@@ -3,8 +3,8 @@
   --gold: #d4af37;
   --gold-light: #f3e2a0;
   --gold-dark: #8a6d1d;
-  --surface: #14110a;
-  --text: #f5ecd0;
+  --surface: var(--bs-secondary-bg); /* ✅ se adapta */
+  --text: var(--bs-body-color); /* ✅ se adapta */
   max-width: 960px;
 }
 
@@ -132,4 +132,26 @@
     text-align: left;
     color: var(--gold);
   }
+}
+
+[data-bs-theme='light'] .writeups__title,
+[data-bs-theme='light'] .writeups__machine {
+  color: var(--gold-dark); /* dorado oscuro, contrasta sobre fondo claro */
+}
+
+[data-bs-theme='light'] .writeups__table {
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
+}
+
+[data-bs-theme='light'] .writeups__table tbody tr:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+[data-bs-theme='light'] .writeups__table td {
+  border-top-color: rgba(212, 175, 55, 0.4);
+}
+
+[data-bs-theme='light'] .writeups__link:hover {
+  background: var(--gold-dark);
+  color: var(--gold-light);
 }
