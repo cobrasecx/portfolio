@@ -72,7 +72,8 @@
     "categories": {
       "cybersecurity": "Cybersecurity",
       "webDev": "Web development"
-    }
+    },
+    "view": "View certificate"
   },
   "news": {
     "title": "News 📰",

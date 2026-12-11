@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="200" height="80">
+  <rect width="200" height="80" rx="8" fill="#ffffff"/>
+  <text x="100" y="40" text-anchor="middle" font-family="monospace, sans-serif" font-size="22" font-weight="bold" fill="#111111">HTB</text>
+  <text x="100" y="62" text-anchor="middle" font-family="monospace, sans-serif" font-size="12" fill="#111111" letter-spacing="2">ACADEMY</text>
+</svg>

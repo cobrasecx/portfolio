@@ -72,7 +72,8 @@
     "categories": {
       "cybersecurity": "Ciberseguridad",
       "webDev": "Desarrollo Web"
-    }
+    },
+    "view": "Ver certificado"
   },
   "news": {
     "title": "Novedades 📰",
