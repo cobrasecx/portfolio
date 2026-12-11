@@ -35,6 +35,8 @@
   border-radius: 1rem;
   background: #212529;
   color: #fff;
+  /* 🔑 safe area: añade espacio abajo para que los controles del celu no tapen el contenido */
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 .contact__close {
