@@ -29,7 +29,7 @@ export const Blog = () => {
                 <p className="blog__excerpt">{excerpt}</p>
                 <Link
                   to={`/blog/${id}`}
-                  className="btn btn-sm btn-outline-light"
+                  className="btn btn-sm btn-outline-secondary"
                 >
                   {t('blog.readMore')}
                 </Link>
