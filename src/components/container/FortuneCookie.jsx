@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useAudio } from '../../hooks/useAudio'
 import '../../styles/FortuneCookie.css'
 
 // Genera `count` números únicos entre 1 y max (el clásico "número de la
@@ -14,6 +15,7 @@ function generateLuckyNumbers(count = 6, max = 49) {
 
 export const FortuneCookie = () => {
   const { t } = useTranslation()
+  const { initAudio, playCrackSound } = useAudio()
 
   // Los 3 bancos de fragmentos viven en los JSON de i18n como arrays.
   // returnObjects: true le dice a i18next "devolveme el array tal cual,
@@ -36,6 +38,8 @@ export const FortuneCookie = () => {
     })
     setLuckyNumbers(generateLuckyNumbers())
     setIsCracked(true)
+    initAudio()
+    playCrackSound()
   }
 
   function handleNewCookie() {

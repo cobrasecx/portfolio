@@ -1,14 +1,57 @@
 // useAudio.js — hook reutilizable para efectos de sonido con Web Audio API
 // Encapsula el AudioContext y expone funciones para reproducir tonos sintetizados.
 // No usa archivos externos: todo se genera con osciladores, así que es ligero.
-import { useRef, useCallback } from 'react'
+import { useRef, useCallback, useEffect } from 'react'
 
 export function useAudio() {
   const audioCtxRef = useRef(null)
+  const samplesRef = useRef({}) // { card: AudioBuffer, chess: AudioBuffer, cookie: AudioBuffer }
 
-  // Crea el AudioContext si no existe, y lo reanuda si está suspendido.
-  // Debe llamarse SIEMPRE dentro de un evento del usuario (click, tecla),
-  // porque los navegadores bloquean el audio hasta la primera interacción.
+  useEffect(() => {
+    const loadAll = async () => {
+      if (!audioCtxRef.current) {
+        audioCtxRef.current = new (
+          window.AudioContext || window.webkitAudioContext
+        )()
+      }
+      const ctx = audioCtxRef.current
+      const paths = {
+        card: `${import.meta.env.BASE_URL}sounds/flip-card.wav`,
+        chess: `${import.meta.env.BASE_URL}sounds/chess-move.wav`,
+        cookie: `${import.meta.env.BASE_URL}sounds/crack-cookie.wav`,
+      }
+
+      await Promise.all(
+        Object.entries(paths).map(async ([name, path]) => {
+          try {
+            const response = await fetch(path)
+            if (!response.ok) throw new Error(`HTTP ${response.status}`)
+            const arrayBuffer = await response.arrayBuffer()
+            const audioBuffer = await ctx.decodeAudioData(arrayBuffer)
+            samplesRef.current[name] = audioBuffer
+            console.log(`[useAudio] Sample "${name}" cargado OK`)
+          } catch (error) {
+            console.warn(`[useAudio] Error cargando "${name}":`, error)
+          }
+        }),
+      )
+    }
+    loadAll()
+  }, [])
+
+  const playSample = useCallback((name) => {
+    const ctx = audioCtxRef.current
+    const buffer = samplesRef.current[name]
+    if (!ctx || !buffer) return false // indica que no pudo reproducir
+
+    const source = ctx.createBufferSource()
+    source.buffer = buffer
+    source.connect(ctx.destination)
+    source.start()
+    return true
+  }, [])
+
+  // crear el contexto si no existe y hacer el resume()
   const initAudio = useCallback(() => {
     if (!audioCtxRef.current) {
       audioCtxRef.current = new (
@@ -20,6 +63,42 @@ export function useAudio() {
     }
     return audioCtxRef.current
   }, [])
+
+  // 🔊 Ruido blanco filtrado: base para sonidos "rugosos" (cartas, galletas, fichas)
+  const playNoise = useCallback(
+    ({ duration, volume, filterFreq, filterType = 'lowpass' }) => {
+      const ctx = audioCtxRef.current
+      if (!ctx) return
+
+      // Crear un buffer de ruido blanco
+      const bufferSize = ctx.sampleRate * duration
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
+      const data = buffer.getChannelData(0)
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1 // ruido entre -1 y 1
+      }
+
+      const source = ctx.createBufferSource()
+      source.buffer = buffer
+
+      // 🔑 Filtro: "colorea" el ruido para que no suene a "ssss" plano
+      const filter = ctx.createBiquadFilter()
+      filter.type = filterType
+      filter.frequency.setValueAtTime(filterFreq, ctx.currentTime)
+
+      const gain = ctx.createGain()
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime)
+      gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 0.005)
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration)
+
+      source.connect(filter)
+      filter.connect(gain)
+      gain.connect(ctx.destination)
+      source.start()
+      source.stop(ctx.currentTime + duration)
+    },
+    [],
+  )
 
   // Función genérica: sintetiza un tono con un oscilador.
   // - type: 'sine' | 'square' | 'sawtooth' | 'triangle'
@@ -74,9 +153,85 @@ export function useAudio() {
     })
   }, [playTone])
 
+  // 🃏 Carta Zener: "clic" seco = ruido agudo + tono ascendente corto
+  const playCardSound = useCallback(() => {
+    if (playSample('card')) return // ✅ sample cargado, reproducido
+    playNoise({
+      duration: 0.04,
+      volume: 0.08,
+      filterFreq: 3000,
+      filterType: 'highpass',
+    })
+    playTone({
+      type: 'triangle',
+      freqStart: 800,
+      freqEnd: 1200,
+      duration: 0.05,
+      volume: 0.08,
+    })
+  }, [playNoise, playTone, playSample])
+
+  // ♟️ Ficha de ajedrez: "toc" de madera = ruido grave + tono bajo con caída
+  const playMoveSound = useCallback(() => {
+    if (playSample('chess')) return // ✅ sample cargado, reproducido
+    playNoise({
+      duration: 0.08,
+      volume: 0.12,
+      filterFreq: 400,
+      filterType: 'lowpass',
+    })
+    playTone({
+      type: 'sine',
+      freqStart: 180,
+      freqEnd: 80,
+      duration: 0.12,
+      volume: 0.15,
+    })
+  }, [playNoise, playTone, playSample])
+
+  // ⭕ Tic-Tac-Toe: "clic" seco (el que ya te gustaba)
+  const playMarkSound = useCallback(() => {
+    playTone({
+      type: 'square',
+      freqStart: 500,
+      freqEnd: 500,
+      duration: 0.05,
+      volume: 0.1,
+    })
+  }, [playTone])
+
+  // 🍪 Galleta: "crujido" = ruido grave + tono descendente
+  const playCrackSound = useCallback(() => {
+    if (playSample('cookie')) return // ✅ sample cargado, reproducido
+    playNoise({
+      duration: 0.15,
+      volume: 0.18,
+      filterFreq: 800,
+      filterType: 'lowpass',
+    })
+    playTone({
+      type: 'sawtooth',
+      freqStart: 150,
+      freqEnd: 40,
+      duration: 0.18,
+      volume: 0.15,
+    })
+  }, [playNoise, playTone, playSample])
+
   const getAudioContext = useCallback(() => {
     return initAudio()
   }, [initAudio])
 
-  return { initAudio, playTone, playJumpSound, playHitSound, getAudioContext }
+  return {
+    initAudio,
+    playTone,
+    playNoise,
+    playJumpSound,
+    playHitSound,
+    playCardSound,
+    playMoveSound,
+    playMarkSound,
+    playCrackSound,
+    getAudioContext,
+  }
 }

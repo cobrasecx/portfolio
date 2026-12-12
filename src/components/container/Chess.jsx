@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Chess as ChessEngine } from 'chess.js'
 import { ChessPiece } from '../pure/ChessPiece'
+import { useAudio } from '../../hooks/useAudio'
 import '../../styles/Chess.css'
 
 const PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 }
@@ -88,6 +89,7 @@ export const Chess = () => {
   const [gameStarted, setGameStarted] = useState(false)
   const [selectedSquare, setSelectedSquare] = useState(null)
   const [history, setHistory] = useState([])
+  const { initAudio, playMoveSound } = useAudio()
 
   const syncGame = useCallback((newGame) => {
     setGame(newGame)
@@ -105,12 +107,13 @@ export const Chess = () => {
           const newGame = new ChessEngine(currentGame.fen())
           newGame.move(bestMove.san)
           syncGame(newGame)
+          playMoveSound()
           setHistory((prev) => [...prev, bestMove.san])
         }
         setIsThinking(false)
       }, 300)
     },
-    [difficulty, syncGame],
+    [difficulty, syncGame, playMoveSound],
   )
 
   // 🎯 Casillas destino legales para la pieza seleccionada
@@ -159,6 +162,8 @@ export const Chess = () => {
       })
       if (move) {
         syncGame(newGame)
+        initAudio()
+        playMoveSound()
         setSelectedSquare(null)
         setHistory((prev) => [...prev, move.san])
         if (!newGame.isGameOver()) makeAIMove(newGame)

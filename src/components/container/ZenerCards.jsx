@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useAudio } from '../../hooks/useAudio'
 import '../../styles/ZenerCards.css'
 
 const SYMBOLS = ['circle', 'cross', 'waves', 'square', 'star']
@@ -108,6 +109,7 @@ function createShuffledDeck() {
 
 export const ZenerCards = () => {
   const { t } = useTranslation()
+  const { initAudio, playCardSound } = useAudio()
 
   // El mazo ya mezclado para esta ronda (array de símbolos, en orden de aparición)
   const [deck, setDeck] = useState(createShuffledDeck)
@@ -131,6 +133,8 @@ export const ZenerCards = () => {
       correct: prev.correct + (symbol === currentCard ? 1 : 0),
       total: prev.total + 1,
     }))
+    initAudio()
+    playCardSound()
   }
 
   function handleNextCard() {

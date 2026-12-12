@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useAudio } from '../../hooks/useAudio'
 import '../../styles/TicTacToe.css'
 
 // Líneas ganadoras posibles en un tablero 3x3 (índices del array `board`)
@@ -96,6 +97,7 @@ function getMachineMove(board, difficulty) {
 
 export const TicTacToe = () => {
   const { t } = useTranslation()
+  const { initAudio, playMarkSound } = useAudio()
 
   // El tablero es un array plano de 9 posiciones (null = vacía, 'X' u 'O' = jugada)
   const [board, setBoard] = useState(Array(9).fill(null))
@@ -116,6 +118,8 @@ export const TicTacToe = () => {
     const nextBoard = [...board]
     nextBoard[index] = 'X'
     setBoard(nextBoard)
+    initAudio()
+    playMarkSound()
     setIsXTurn(false)
   }
 
@@ -140,11 +144,13 @@ export const TicTacToe = () => {
       const nextBoard = [...board]
       nextBoard[move] = 'O'
       setBoard(nextBoard)
+      initAudio()
+      playMarkSound()
       setIsXTurn(true)
     }, 500)
 
     return () => clearTimeout(timeoutId) // limpieza si cambia antes de que dispare
-  }, [isXTurn, winner, isDraw, board, difficulty])
+  }, [isXTurn, winner, isDraw, board, difficulty, initAudio, playMarkSound])
 
   // Mensaje de estado dinámico: ganador, empate, o de quién es el turno
   let status
