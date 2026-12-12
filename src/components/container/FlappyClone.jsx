@@ -228,7 +228,7 @@ export const FlappyClone = () => {
 
     function drawSnitch(ctx, cx, cy, r, frame) {
       // Aleteo: oscila suavemente
-      const flap = Math.sin(frame * 0.5) * 0.2
+      const flap = Math.sin(frame * 0.3) * 0.4
 
       // --- Alas (detrás del cuerpo) ---
       const wingImage = wingImageRef.current
