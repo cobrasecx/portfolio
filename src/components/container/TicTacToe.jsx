@@ -16,16 +16,10 @@ const WINNING_LINES = [
   [2, 4, 6], // diagonales
 ]
 
-// Probabilidad (0 a 1) de que la máquina juegue su mejor jugada (minimax)
-// en vez de una al azar. Cuanto más alta, más difícil el nivel.
-// "insane" es 100% minimax: con juego óptimo de ambos lados, el Ta Te Ti
-// siempre termina en empate, así que en ese nivel es imposible ganarle.
-const DIFFICULTY_SETTINGS = {
-  facil: 0.25,
-  medio: 0.5,
-  dificil: 0.75,
-  insane: 1,
-}
+// Probabilidad de que la máquina juegue óptimo (minimax).
+// 0.9 = muy difícil, pero no imposible: el 10% de las veces juega al azar,
+// y un humano atento puede aprovechar ese error para ganar.
+const MACHINE_OPTIMAL_PROBABILITY = 0.9
 
 // Recorre todas las líneas ganadoras posibles y devuelve 'X', 'O' o null
 // según si alguna línea está completa con el mismo símbolo
@@ -81,20 +75,16 @@ function minimax(board, isMaximizing) {
   return { score: bestScore, move: bestMove }
 }
 
-// Elige la jugada de la máquina según el nivel de dificultad: con
-// probabilidad DIFFICULTY_SETTINGS[difficulty] juega la óptima (minimax),
-// si no, una casilla al azar entre las vacías
-function getMachineMove(board, difficulty) {
-  const playsOptimally = Math.random() < DIFFICULTY_SETTINGS[difficulty]
-
+function getMachineMove(board) {
+  const playsOptimally = Math.random() < MACHINE_OPTIMAL_PROBABILITY
   if (playsOptimally) {
     return minimax(board, true).move
   }
-
   const emptyCells = getEmptyCells(board)
   return emptyCells[Math.floor(Math.random() * emptyCells.length)]
 }
 
+// COMPONENTE
 export const TicTacToe = () => {
   const { t } = useTranslation()
   const { initAudio, playMarkSound } = useAudio()
@@ -103,12 +93,25 @@ export const TicTacToe = () => {
   const [board, setBoard] = useState(Array(9).fill(null))
   // Controla a quién le toca jugar (true = humano/'X', false = máquina/'O')
   const [isXTurn, setIsXTurn] = useState(true)
-  // Nivel de dificultad de la máquina
-  const [difficulty, setDifficulty] = useState('insane')
-
   const winner = calculateWinner(board)
   // Empate: no hay ganador y ya no quedan casilleros vacíos
   const isDraw = !winner && board.every((cell) => cell !== null)
+
+  useEffect(() => {
+    if (isXTurn || winner || isDraw) return
+
+    const timeoutId = setTimeout(() => {
+      const move = getMachineMove(board)
+      const nextBoard = [...board]
+      nextBoard[move] = 'O'
+      setBoard(nextBoard)
+      initAudio()
+      playMarkSound()
+      setIsXTurn(true)
+    }, 500)
+
+    return () => clearTimeout(timeoutId) // limpieza si cambia antes de que dispare
+  }, [isXTurn, winner, isDraw, board, initAudio, playMarkSound])
 
   function handleCellClick(index) {
     // No permitir jugar si la casilla ya está ocupada, si el juego ya
@@ -128,30 +131,6 @@ export const TicTacToe = () => {
     setIsXTurn(true)
   }
 
-  function handleDifficultyChange(event) {
-    setDifficulty(event.target.value)
-    handleReset() // cambiar de nivel a mitad de partida no sería justo
-  }
-
-  // Cuando le toca a la máquina ('O') y el juego sigue en curso, calcula
-  // su jugada y la aplica tras un pequeño delay (puramente estético: una
-  // respuesta instantánea se siente "robótica")
-  useEffect(() => {
-    if (isXTurn || winner || isDraw) return
-
-    const timeoutId = setTimeout(() => {
-      const move = getMachineMove(board, difficulty)
-      const nextBoard = [...board]
-      nextBoard[move] = 'O'
-      setBoard(nextBoard)
-      initAudio()
-      playMarkSound()
-      setIsXTurn(true)
-    }, 500)
-
-    return () => clearTimeout(timeoutId) // limpieza si cambia antes de que dispare
-  }, [isXTurn, winner, isDraw, board, difficulty, initAudio, playMarkSound])
-
   // Mensaje de estado dinámico: ganador, empate, o de quién es el turno
   let status
   if (winner) {
@@ -164,19 +143,7 @@ export const TicTacToe = () => {
 
   return (
     <div className="tictactoe">
-      <select
-        className="tictactoe__difficulty"
-        value={difficulty}
-        onChange={handleDifficultyChange}
-      >
-        <option value="easy">{t('games.tictactoe.difficulty.easy')}</option>
-        <option value="medium">{t('games.tictactoe.difficulty.medium')}</option>
-        <option value="dificult">{t('games.tictactoe.difficulty.hard')}</option>
-        <option value="insane">{t('games.tictactoe.difficulty.insane')}</option>
-      </select>
-
       <p className="tictactoe__status">{status}</p>
-
       <div className="tictactoe__board">
         {board.map((cell, index) => (
           <button
