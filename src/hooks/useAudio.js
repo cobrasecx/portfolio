@@ -6,6 +6,9 @@ import { useRef, useCallback, useEffect } from 'react'
 export function useAudio() {
   const audioCtxRef = useRef(null)
   const samplesRef = useRef({}) // { card: AudioBuffer, chess: AudioBuffer, cookie: AudioBuffer }
+  const bgmBufferRef = useRef(null) // 🔑 buffer de la música de fondo
+  const bgmSourceRef = useRef(null) // 🔑 fuente activa de la música
+  const bgmGainRef = useRef(null) // 🔑 gain para el fade
 
   useEffect(() => {
     const loadAll = async () => {
@@ -39,6 +42,7 @@ export function useAudio() {
     loadAll()
   }, [])
 
+  // reproducir sample de sonido (efecto)
   const playSample = useCallback((name) => {
     const ctx = audioCtxRef.current
     const buffer = samplesRef.current[name]
@@ -218,9 +222,70 @@ export function useAudio() {
     })
   }, [playNoise, playTone, playSample])
 
+  // usar el contexto actual, interno
   const getAudioContext = useCallback(() => {
     return initAudio()
   }, [initAudio])
+
+  // PARA LA MÚSICA DE FONDO
+  const loadBackgroundMusic = useCallback(async () => {
+    const ctx = getAudioContext() // 🔑 usa el mismo contexto
+    try {
+      const response = await fetch(
+        `${import.meta.env.BASE_URL}sounds/S31-Internal Reflection.ogg`,
+      )
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const arrayBuffer = await response.arrayBuffer()
+      const audioBuffer = await ctx.decodeAudioData(arrayBuffer)
+      // Guardar el buffer en una ref para usarlo después
+      bgmBufferRef.current = audioBuffer
+      console.log('[useAudio] Background music cargado OK')
+    } catch (error) {
+      console.warn('[useAudio] Error cargando música de fondo:', error)
+    }
+  }, [getAudioContext])
+
+  const playBackgroundMusic = useCallback(() => {
+    const ctx = audioCtxRef.current
+    const buffer = bgmBufferRef.current
+    if (!ctx || !buffer || bgmSourceRef.current) return
+
+    const source = ctx.createBufferSource()
+    source.buffer = buffer
+    source.loop = true // 🔑 loop infinito
+
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + 2) // fade in de 2s
+
+    source.connect(gain)
+    gain.connect(ctx.destination)
+    source.start()
+
+    bgmSourceRef.current = source
+    bgmGainRef.current = gain
+  }, [])
+
+  const stopBackgroundMusic = useCallback(() => {
+    const ctx = audioCtxRef.current
+    const source = bgmSourceRef.current
+    const gain = bgmGainRef.current
+    if (!ctx || !source || !gain) return
+
+    // Fade out de 1s antes de detener
+    gain.gain.setValueAtTime(gain.gain.value, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1)
+
+    setTimeout(() => {
+      try {
+        source.stop()
+      } catch {
+        /* ya detenida */
+      }
+      bgmSourceRef.current = null
+      bgmGainRef.current = null
+    }, 1100)
+  }, [])
 
   return {
     initAudio,
@@ -233,5 +298,8 @@ export function useAudio() {
     playMarkSound,
     playCrackSound,
     getAudioContext,
+    loadBackgroundMusic,
+    playBackgroundMusic,
+    stopBackgroundMusic,
   }
 }
