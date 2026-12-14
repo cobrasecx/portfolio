@@ -11,6 +11,10 @@
     "games": "Playground",
     "donations": "Donations"
   },
+  "music": {
+    "pause": "Pause",
+    "play": "Play"
+  },
   "home": {
     "title": "Hi! I'm Alberto Ayza (CobraSec)",
     "subtitle": "Web Developer, Pentester & content creator located in Argentina",

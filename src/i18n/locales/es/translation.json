@@ -11,6 +11,10 @@
     "games": "Juegos",
     "donations": "Donaciones"
   },
+  "music": {
+    "pause": "Pausar",
+    "play": "Reproducir"
+  },
   "home": {
     "title": "¡Hola! Soy Alberto Ayza (CobraSec)",
     "subtitle": "Desarrollador Web, Pentester y creador de contenido, ubicado en Argentina",
