@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ThemeToggle } from '../pure/ThemeToggle'
 import { LanguageToggle } from '../pure/LanguageToggle'
+import { MusicToggle } from '../pure/MusicToggle'
 
 // Mini-componente para un ítem del menú: evita repetir <li> + <NavLink>.
 // "children" es el texto que escribís entre las etiquetas (ej. Home).
@@ -51,6 +52,9 @@ export const NavBar = () => {
 
             <li className="nav-item d-flex align-items-center ms-2">
               <LanguageToggle />
+            </li>
+            <li className="nav-item d-flex align-items-center ms-2">
+              <MusicToggle />
             </li>
           </ul>
         </div>
