@@ -25,6 +25,7 @@ export const FlappyClone = () => {
   const wingImageRef = useRef(null) //useRef para alas por SVG
   const { initAudio, playJumpSound, playHitSound, getAudioContext } = useAudio()
   const bgmSourceRef = useRef(null)
+  const bgmBufferRef = useRef(null)
   const particlesRef = useRef([]) // array de { x, y, vx, vy, life }
   const birdY = useRef(CANVAS_HEIGHT / 2)
   const birdVelocity = useRef(0)
@@ -45,6 +46,26 @@ export const FlappyClone = () => {
   const [score, setScore] = useState(0)
   const [status, setStatus] = useState('ready') // 'ready' | 'playing' | 'gameover'
 
+  // Cargar la música del juego
+  useEffect(() => {
+    const ctx = getAudioContext() // 🔑 usa el contexto del hook
+    if (!ctx) return
+
+    fetch(`${import.meta.env.BASE_URL}sounds/build.oggvorbis.ogg`)
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return r.arrayBuffer()
+      })
+      .then((arrayBuffer) => ctx.decodeAudioData(arrayBuffer))
+      .then((audioBuffer) => {
+        bgmBufferRef.current = audioBuffer
+        console.log('[Flappy] Música cargada OK')
+      })
+      .catch((error) => {
+        console.warn('[Flappy] Error cargando música:', error)
+      })
+  }, [getAudioContext])
+
   // cargar la imagen del snitch
   useEffect(() => {
     const img = new Image()
@@ -53,6 +74,18 @@ export const FlappyClone = () => {
       wingImageRef.current = img
     }
   }, [])
+
+  // controlar el mejor resultado
+  useEffect(() => {
+    if (status === 'gameover' && score > bestScore) {
+      setBestScore(score)
+      try {
+        localStorage.setItem('flappySnitch.best', score.toString())
+      } catch {
+        // localStorage puede fallar (modo privado, cuota llena); ignoramos
+      }
+    }
+  }, [status, score, bestScore])
 
   // El game loop principal: se vuelve a ejecutar solo cuando cambia `status`
   // (arranca al pasar a 'playing', se detiene al llegar a 'gameover')
@@ -109,8 +142,10 @@ export const FlappyClone = () => {
       if (hitFloorOrCeiling || hitPipe) {
         playHitSound()
         setStatus('gameover')
-        bgmSourceRef.current.stop()
-        bgmSourceRef.current = null
+        if (bgmSourceRef.current) {
+          bgmSourceRef.current.stop()
+          bgmSourceRef.current = null
+        }
 
         return // no seguimos dibujando este frame, ya terminó
       }
@@ -291,46 +326,18 @@ export const FlappyClone = () => {
     return () => cancelAnimationFrame(animationFrameId.current)
   }, [status, playHitSound])
 
-  // controlar el mejor resultado
-  useEffect(() => {
-    if (status === 'gameover' && score > bestScore) {
-      setBestScore(score)
-      try {
-        localStorage.setItem('flappySnitch.best', score.toString())
-      } catch {
-        // localStorage puede fallar (modo privado, cuota llena); ignoramos
-      }
-    }
-  }, [status, score, bestScore])
-
   // Iniciar música de fondo
   function startBackgroundMusic() {
     const ctx = getAudioContext()
-    if (!ctx || bgmSourceRef.current) return // Si ya está sonando, no hacemos nada
-
-    const duration = 4 // segundos de melodía antes de repetir
-    const sampleRate = ctx.sampleRate
-    const buffer = ctx.createBuffer(1, sampleRate * duration, sampleRate)
-    const data = buffer.getChannelData(0)
-
-    // Melodía simple en frecuencias (Do, Mi, Sol, etc.)
-    const notes = [261.63, 329.63, 392.0, 329.63, 261.63, 392.0, 523.25, 392.0]
-    const noteDuration = duration / notes.length // duración de cada nota en segundos
-    const samplesPerNote = Math.floor(sampleRate * noteDuration)
-
-    for (let i = 0; i < data.length; i++) {
-      const noteIndex = Math.floor(i / samplesPerNote)
-      if (noteIndex >= notes.length) break
-      const freq = notes[noteIndex]
-      // Genera una onda senoidal suave para cada nota
-      data[i] = Math.sin((2 * Math.PI * freq * i) / sampleRate) * 0.1 // 0.1 = volumen bajo
-    }
+    const buffer = bgmBufferRef.current
+    if (!ctx || !buffer || bgmSourceRef.current) return
 
     const source = ctx.createBufferSource()
     source.buffer = buffer
-    source.loop = true // 🔑 Bucle infinito sin cortes
+    source.loop = true
     source.connect(ctx.destination)
     source.start()
+
     bgmSourceRef.current = source
   }
 
@@ -373,6 +380,10 @@ export const FlappyClone = () => {
     frameCount.current = 0
     setScore(0)
     setStatus('ready')
+    if (bgmSourceRef.current) {
+      bgmSourceRef.current.stop()
+      bgmSourceRef.current = null
+    }
   }
 
   return (
