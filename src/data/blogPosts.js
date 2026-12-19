@@ -36,6 +36,25 @@ export const BLOG_POSTS = [
       'Cybersecurity is not a product you buy once and forget about. It is an ongoing practice, like locking the door every night. The businesses that understand this are the ones that survive the incidents that inevitably come.',
     ],
   },
+  {
+    id: '5-web-security-mistakes-small-business',
+    date: '2026-12-19',
+    author: 'betoayza',
+    image: 'img/blog/5-web-security-mistakes-small-business.svg',
+    imageAlt: '5 web security mistakes in small business websites',
+    title: '5 web security mistakes I see in small business websites',
+    excerpt:
+      'From weak passwords to missing HTTPS, these are the most common security mistakes I find in small business websites — and how to fix them.',
+    content: [
+      'When I review small business websites, I often see the same security mistakes over and over. None of them require a huge budget to fix, but together they leave the door wide open for attackers. Here are the five most common ones, and what you can do about each.',
+      '1. Weak or reused passwords. Many small businesses use the same password across email, social media, and their website admin panel. If one service is breached, attackers can access everything. Fix: use a password manager and enable multi-factor authentication (MFA) on every account that supports it.',
+      "2. Missing HTTPS. Some sites still run on HTTP, or have HTTPS configured but not enforced. Without HTTPS, data sent between visitors and your site (like login credentials or contact form messages) travels in plain text. Fix: get a free certificate from Let's Encrypt and redirect all HTTP traffic to HTTPS.",
+      '3. Outdated software. WordPress plugins, themes, and CMS versions that are not updated regularly are the most common entry point for attackers. Fix: enable automatic updates where possible, and remove any plugin or theme you are not actively using.',
+      '4. Unprotected contact forms. Contact forms that do not validate input or lack spam protection can be abused to send phishing emails or inject malicious code. Fix: use a form service that handles validation and spam filtering, or add a CAPTCHA and server-side validation.',
+      '5. No backups. Many small businesses have no recent backup of their website or customer data. If a site is defaced, infected, or accidentally deleted, recovery can take days or weeks. Fix: set up automated daily backups to a separate location, and test a restore at least once to make sure it works.',
+      'None of these fixes require a security team or a large budget. They are basic hygiene, like locking the door every night. If you run a small business and want to know how your site stacks up, feel free to reach out — I am always happy to take a look.',
+    ],
+  },
 ]
 
 // 🔽 De la más nueva a la más vieja, mismo patrón que News y WriteUps
