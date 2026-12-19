@@ -29,4 +29,18 @@ export const NEWS_ES = [
     title: 'Aprender los tipos de concesión de OAuth en PortSwigger',
     text: 'Añadir habilidades en «https://portswigger.net/web-security/oauth/grant-types»',
   },
+  {
+    date: '2026-12-19',
+    emoji: '🌐',
+    tag: 'project',
+    title: 'El blog y las noticias ya están disponibles en español',
+    text: 'He traducido todas las entradas del blog y las noticias al español utilizando un proceso de traducción pregenerado (DeepL + script personalizado).',
+  },
+  {
+    date: '2026-12-14',
+    emoji: '🔐',
+    tag: 'project',
+    title: 'Se ha añadido música de fondo al portafolio',
+    text: 'Se ha añadido música de fondo ambiental con un botón para activarla o desactivarla en la barra de navegación, utilizando la API Web Audio y pistas con licencia CC0.',
+  },
 ]
