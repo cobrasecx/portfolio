@@ -28,6 +28,16 @@ export default [
       'react-hooks/exhaustive-deps': 'warn', // ⚠️ dependencias de useEffect completas
     },
   },
+  {
+    files: ['scripts/**/*.js'],
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+        fetch: 'readonly',
+      },
+    },
+  },
 
   prettier, // 🤝 siempre al final, para que gane sobre las demás reglas
 ]
