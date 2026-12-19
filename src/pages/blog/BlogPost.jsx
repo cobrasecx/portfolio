@@ -1,12 +1,15 @@
 import { useParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { BLOG_POSTS } from '../../data/blogPosts'
+import { BLOG_POSTS_ES } from '../../data/blogPosts.es'
 import '../../styles/Blog.css'
 
 export const BlogPost = () => {
   const { slug } = useParams() // 🔑 toma el ":slug" de la URL, ej. /blog/why-your-business-needs-a-website
-  const { t } = useTranslation()
-  const post = BLOG_POSTS.find((p) => p.id === slug)
+  const { t, i18n } = useTranslation()
+  const isSpanish = i18n.language === 'es'
+  const posts = isSpanish ? BLOG_POSTS_ES : BLOG_POSTS
+  const post = posts.find((p) => p.id === slug)
 
   // 🛡️ si alguien escribe una URL de un post que no existe, mostramos un aviso en vez de romper
   if (!post) {
