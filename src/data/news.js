@@ -28,6 +28,20 @@ export const NEWS = [
     title: 'Learning OAuth Grant Types in PortSwigger',
     text: 'Adding skills in https://portswigger.net/web-security/oauth/grant-types',
   },
+  {
+    date: '2026-12-19',
+    emoji: '🌐',
+    tag: 'project',
+    title: 'Blog & News now available in Spanish',
+    text: 'Translated all blog posts & news to Spanish using a pre-generated translation pipeline (DeepL + custom script).',
+  },
+  {
+    date: '2026-12-14',
+    emoji: '🔐',
+    tag: 'project',
+    title: 'Background music added to the portfolio',
+    text: 'Added ambient background music with a toggle in the navbar, using Web Audio API and CC0 tracks.',
+  },
 ]
 
 // 🔽 De la más nueva a la más vieja
