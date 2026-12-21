@@ -90,6 +90,7 @@ export const Chess = () => {
   const [selectedSquare, setSelectedSquare] = useState(null)
   const [history, setHistory] = useState([])
   const { initAudio, playMoveSound } = useAudio()
+  const [copied, setCopied] = useState(false)
 
   const syncGame = useCallback((newGame) => {
     setGame(newGame)
@@ -181,6 +182,43 @@ export const Chess = () => {
     setGameStarted(true)
     if (color === 'b') makeAIMove(newGame)
     setHistory([])
+  }
+
+  const handleCopyPgn = async () => {
+    try {
+      // 🔑 Calcular el resultado según el estado del juego
+      const result = game.isCheckmate()
+        ? game.turn() === 'w'
+          ? '0-1' // si es turno de blancas, ganaron las negras
+          : '1-0' // si es turno de negras, ganaron las blancas
+        : game.isDraw()
+          ? '1/2-1/2'
+          : '*' // partida en curso
+      // 🔑 Construir el PGN desde el historial SAN
+      const moves = history
+        .map((san, i) => {
+          // Numerar solo las jugadas de blancas (índice par)
+          const moveNumber = Math.floor(i / 2) + 1
+          return i % 2 === 0 ? `${moveNumber}. ${san}` : san
+        })
+        .join(' ')
+
+      // 🔑 Tags básicos (podés personalizarlos)
+      const pgn = `[Event "Portfolio Chess"]
+[Site "cobrasecx.github.io"]
+[Date "${new Date().toISOString().split('T')[0].replace(/-/g, '.')}"]
+[White "${playerColor === 'w' ? 'Player' : 'AI'}"]
+[Black "${playerColor === 'w' ? 'AI' : 'Player'}"]
+[Result "${result}"]
+
+${moves} ${result}`
+
+      await navigator.clipboard.writeText(pgn)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch (error) {
+      console.error('No se pudo copiar el PGN:', error)
+    }
   }
 
   const resetGame = () => {
@@ -298,6 +336,22 @@ export const Chess = () => {
               </span>
             ))}
           </div>
+        </div>
+      )}
+
+      {history.length > 0 && (
+        <div className="text-center mt-2">
+          <button
+            className="btn btn-sm btn-outline-secondary"
+            onClick={handleCopyPgn}
+            disabled={copied}
+          >
+            <i
+              className={`bi ${copied ? 'bi-check-lg' : 'bi-clipboard'} me-1`}
+              aria-hidden="true"
+            ></i>
+            {copied ? t('games.chess.copied') : t('games.chess.copyPgn')}
+          </button>
         </div>
       )}
 
