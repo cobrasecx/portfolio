@@ -238,7 +238,9 @@
       "draw": "Empate",
       "gameOver": "Fin del juego",
       "newGame": "Nueva partida",
-      "check": "¡Jaque!"
+      "check": "¡Jaque!",
+      "copyPgn": "Copiar PGN",
+      "copied": "¡Copiado!"
     }
   }
 }

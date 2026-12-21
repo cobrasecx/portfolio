@@ -238,7 +238,9 @@
       "draw": "Draw",
       "gameOver": "Game over",
       "newGame": "New Game",
-      "check": "Check!"
+      "check": "Check!",
+      "copyPgn": "Copy PGN",
+      "copied": "Copied!"
     }
   }
 }
