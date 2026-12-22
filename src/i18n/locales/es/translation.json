@@ -48,7 +48,8 @@
     },
     "paragraph1": "¡Hola! Soy Alberto Ayza, estudiante de Ciberseguridad e investigador novato en hacking ético, de Argentina. Me enfoco en hacking web: practico con programas de bug bounty y VDPs, labs de PortSwigger Web Security Academy, OWASP Juice Shop y CTFs, y uso Caido como mi proxy de interceptación.",
     "paragraph2": "Antes de pasar a seguridad trabajé como desarrollador web fullstack (JavaScript, React, Node.js, Express y MongoDB). Esa experiencia me ayuda a entender cómo se construyen las aplicaciones web, y por lo tanto cómo se rompen. Tengo un <1>Título de Técnico Superior en Informática Aplicada</1> (2022) de <3>INSPT</3> - <5>UTN</5>, en Buenos Aires.",
-    "paragraph3": "También soy freelancer y emprendedor, y actualmente estoy estudiando Web3. Si querés hablar sobre desarrollo web, seguridad o algún proyecto, escribime a través de la sección Contacto."
+    "paragraph3": "También soy freelancer y emprendedor, y actualmente estoy estudiando Web3. Si querés hablar sobre desarrollo web, seguridad o algún proyecto, escribime a través de la sección Contacto.",
+    "paragraph4": "Fuera de la tecnología, juego al ajedrez — un hobby que afina mi pensamiento estratégico y mi paciencia, ambos aplicados a la investigación de seguridad y la resolución de problemas."
   },
   "contact": {
     "title": "Contacto 📩",
