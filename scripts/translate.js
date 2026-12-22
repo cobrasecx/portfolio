@@ -1,4 +1,3 @@
-/* eslint-env node */
 // scripts/translate.js — traduce blogPosts.js y news.js a español usando DeepL
 // Uso: node scripts/translate.js
 import fs from 'fs/promises'
