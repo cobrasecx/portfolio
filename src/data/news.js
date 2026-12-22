@@ -12,7 +12,7 @@ export const NEWS = [
     emoji: '💡',
     tag: 'idea',
     title: 'Improving game section',
-    text: 'Enhancing playground, adding more cool games, improving UX',
+    text: 'Enhancing playground, adding more cool games, improving UX.',
   },
   {
     date: '2026-12-08',
@@ -41,6 +41,13 @@ export const NEWS = [
     tag: 'project',
     title: 'Background music added to the portfolio',
     text: 'Added ambient background music with a toggle in the navbar, using Web Audio API and CC0 tracks.',
+  },
+  {
+    date: '2026-12-21',
+    emoji: '🔐',
+    tag: 'project',
+    title: 'Copy PGN added to chess',
+    text: 'You can now download the moves to clipboard.',
   },
 ]
 
