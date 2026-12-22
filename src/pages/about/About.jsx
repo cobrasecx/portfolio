@@ -53,8 +53,8 @@ export const About = () => {
   const { t } = useTranslation()
 
   return (
-    <section className="about">
-      <div className="about__card text-center section-spacing">
+    <section>
+      <div className="text-center section-spacing">
         <h2>{t('about.title')}</h2>
 
         <p>{t('about.paragraph1')}</p>
@@ -87,6 +87,8 @@ export const About = () => {
             </ul>
           </div>
         ))}
+
+        <p className="mt-4">{t('about.paragraph4')}</p>
 
         <div className="container mb-2">
           <img
