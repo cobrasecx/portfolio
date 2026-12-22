@@ -3,7 +3,7 @@ export const NEWS = [
   {
     date: '2026-11-29',
     emoji: '🚀',
-    tag: 'project',
+    tag: 'updates',
     title: 'Modernizing this portfolio',
     text: 'Migrated deployment to GitHub Actions and keep shipping improvements: dark mode, i18n (EN/ES), and more.',
   },
@@ -30,24 +30,24 @@ export const NEWS = [
   },
   {
     date: '2026-12-19',
-    emoji: '🌐',
-    tag: 'project',
+    emoji: '🚀',
+    tag: 'updates',
     title: 'Blog & News now available in Spanish',
     text: 'Translated all blog posts & news to Spanish using a pre-generated translation pipeline (DeepL + custom script).',
   },
   {
     date: '2026-12-14',
-    emoji: '🔐',
-    tag: 'project',
+    emoji: '🚀',
+    tag: 'updates',
     title: 'Background music added to the portfolio',
     text: 'Added ambient background music with a toggle in the navbar, using Web Audio API and CC0 tracks.',
   },
   {
     date: '2026-12-21',
-    emoji: '🔐',
-    tag: 'project',
-    title: 'Copy PGN added to chess',
-    text: 'You can now download the moves to clipboard.',
+    emoji: '🚀',
+    tag: 'updates',
+    title: 'Copy PGN Button added to chess',
+    text: 'You can now download the game moves to clipboard.',
   },
 ]
 
