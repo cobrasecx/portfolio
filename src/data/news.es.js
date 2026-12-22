@@ -4,7 +4,7 @@ export const NEWS_ES = [
   {
     date: '2026-11-29',
     emoji: '🚀',
-    tag: 'project',
+    tag: 'updates',
     title: 'Modernización de esta cartera',
     text: 'Hemos migrado la implementación a GitHub Actions y seguimos incorporando mejoras: modo oscuro, i18n (EN/ES) y mucho más.',
   },
@@ -13,7 +13,7 @@ export const NEWS_ES = [
     emoji: '💡',
     tag: 'idea',
     title: 'Sección «Mejorar el juego»',
-    text: 'Mejorar el parque infantil, añadir más juegos divertidos y mejorar la experiencia de usuario',
+    text: 'Mejorar el parque infantil, añadir más juegos divertidos y mejorar la experiencia de usuario.',
   },
   {
     date: '2026-12-08',
@@ -31,16 +31,23 @@ export const NEWS_ES = [
   },
   {
     date: '2026-12-19',
-    emoji: '🌐',
-    tag: 'project',
+    emoji: '🚀',
+    tag: 'updates',
     title: 'El blog y las noticias ya están disponibles en español',
     text: 'He traducido todas las entradas del blog y las noticias al español utilizando un proceso de traducción pregenerado (DeepL + script personalizado).',
   },
   {
     date: '2026-12-14',
-    emoji: '🔐',
-    tag: 'project',
+    emoji: '🚀',
+    tag: 'updates',
     title: 'Se ha añadido música de fondo al portafolio',
     text: 'Se ha añadido música de fondo ambiental con un botón para activarla o desactivarla en la barra de navegación, utilizando la API Web Audio y pistas con licencia CC0.',
+  },
+  {
+    date: '2026-12-21',
+    emoji: '🚀',
+    tag: 'updates',
+    title: 'Se ha añadido el botón «Copiar PGN» al ajedrez',
+    text: 'Ahora puedes descargar las jugadas del juego al portapapeles.',
   },
 ]
