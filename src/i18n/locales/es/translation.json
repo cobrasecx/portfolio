@@ -84,11 +84,12 @@
     "title": "Novedades 📰",
     "view": "Ver",
     "tags": {
-      "achievement": "Logro",
-      "project": "Proyecto",
-      "idea": "Idea",
-      "program": "Programa",
-      "study": "Estudio"
+      "achievement": "Logros",
+      "project": "Proyectos",
+      "idea": "Ideas",
+      "program": "Programas",
+      "study": "Estudio",
+      "updates": "Actualizaciones"
     }
   },
   "writeups": {

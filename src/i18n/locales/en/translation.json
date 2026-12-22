@@ -84,11 +84,12 @@
     "title": "News 📰",
     "view": "View",
     "tags": {
-      "achievement": "Achievement",
-      "project": "Project",
-      "idea": "Idea",
-      "program": "Program",
-      "study": "Study"
+      "achievement": "Achievements",
+      "project": "Projects",
+      "idea": "Ideas",
+      "program": "Programs",
+      "study": "Study",
+      "updates": "Updates"
     }
   },
   "writeups": {
