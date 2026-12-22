@@ -26,8 +26,8 @@ export const NEWS_ES = [
     date: '2026-12-05',
     emoji: '📚',
     tag: 'study',
-    title: 'Aprender los tipos de concesión de OAuth en PortSwigger',
-    text: 'Añadir habilidades en «https://portswigger.net/web-security/oauth/grant-types»',
+    title: 'Aprendiendo los tipos de concesión de OAuth en PortSwigger',
+    text: 'Añadiendo habilidades en «https://portswigger.net/web-security/oauth/grant-types»',
   },
   {
     date: '2026-12-19',
